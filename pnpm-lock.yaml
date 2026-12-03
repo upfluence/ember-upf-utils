@@ -85,8 +85,8 @@ importers:
         specifier: 2.0.0
         version: 2.0.0(@babel/core@7.26.0)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5))
       '@upfluence/oss-components':
-        specifier: 5.0.0
-        version: 5.0.0(@babel/core@7.26.0)(@ember/test-helpers@5.7.0(@babel/core@7.26.0))(@glimmer/component@1.1.2(@babel/core@7.26.0))(@glimmer/tracking@1.1.2)(ember-intl@6.5.6(@ember/test-helpers@5.7.0(@babel/core@7.26.0))(typescript@5.9.3)(webpack@5.97.1))(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5))(ember-template-lint@3.16.0)(qunit-dom@3.6.0)(qunit@2.23.1)(sinon@22.1.0)
+        specifier: 5.1.4
+        version: 5.1.4(@babel/core@7.26.0)(@ember/test-helpers@5.7.0(@babel/core@7.26.0))(@glimmer/component@1.1.2(@babel/core@7.26.0))(@glimmer/tracking@1.1.2)(ember-intl@6.5.6(@ember/test-helpers@5.7.0(@babel/core@7.26.0))(typescript@5.9.3)(webpack@5.97.1))(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5))(ember-template-lint@3.16.0)(qunit-dom@3.6.0)(qunit@2.23.1)(sinon@22.1.0)
       '@upfluence/w-conf':
         specifier: ^0.4.0
         version: 0.4.0(@trivago/prettier-plugin-sort-imports@6.0.2(prettier@3.8.3))(@typescript-eslint/parser@8.70.1(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)
@@ -1417,56 +1417,48 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   '@oxc-parser/binding-linux-arm64-musl@0.130.0':
     resolution: {integrity: sha512-EiJ/gC0ljbcwVpycC8YWw6ggMbtsPX8XMOt0mPx0aqWeMsNR+L9m05Flbvd5T+GlivG+GkSWQL7tM9SRFpM/dw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   '@oxc-parser/binding-linux-ppc64-gnu@0.130.0':
     resolution: {integrity: sha512-b+h/lsLLurp756dMGizNs5uPaJfyEdWrTcV5t8M609jWm1DEHB1StpRXCkyvwtkJx3m+qL5BNQ0dEKan/4yGFA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
-    libc: [glibc]
 
   '@oxc-parser/binding-linux-riscv64-gnu@0.130.0':
     resolution: {integrity: sha512-O19Cil83XAyjEFfo8WhkMwY58ALqZ7ckjGL+25mjMIuF84urWBeANH0FC8B8BsSSygWU3/1aY3ADdDbp+wlBnw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
-    libc: [glibc]
 
   '@oxc-parser/binding-linux-riscv64-musl@0.130.0':
     resolution: {integrity: sha512-BgXRVC0+83n3YzCscLQjj6nbyeBIVeZYPTI4fFMAE4WNm2+4RXhWp03IVizL7esIz36kgmT48aebk1iM+cs8sw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
-    libc: [musl]
 
   '@oxc-parser/binding-linux-s390x-gnu@0.130.0':
     resolution: {integrity: sha512-6tJz0xvnGhsokE7N1WlUSBXibpYmT9xSJFS1Ce41Km/+8gQvdlW8MLhRv8PD0L7ix8vRG0FDDepp3jdOFzdVdw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [s390x]
     os: [linux]
-    libc: [glibc]
 
   '@oxc-parser/binding-linux-x64-gnu@0.130.0':
     resolution: {integrity: sha512-9aCWj83dp3heTQGmGnZGdIWgxjZrr/7VQ0TGFHH5PKByxJKF2Hcr4qvaSUHhhGEa3MSsDjTL1YDP8RAgdL5/Cg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   '@oxc-parser/binding-linux-x64-musl@0.130.0':
     resolution: {integrity: sha512-afXt87aZBqrUVli8TB/I8H1G50RDWcwirjWtXGXYqJ2ZqWEiErH7V72j3LUSDZaivmtu2OLX0KQ/mbhP81mr7A==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   '@oxc-parser/binding-openharmony-arm64@0.130.0':
     resolution: {integrity: sha512-I0NCrZV/YZuCGWgqwNN/GO/iXlLF2z+Wgc7u+Aa9N4P51oYeIa0XT+zVBUne4csO9GqxskXgI4g8JzzWGRpfOw==}
@@ -1717,8 +1709,8 @@ packages:
     peerDependencies:
       ember-source: ^6.12.0
 
-  '@upfluence/oss-components@5.0.0':
-    resolution: {integrity: sha512-DIK+SAyPxUeGaRQx4DlQdJqdVEDk6pwBWbCPX29xRnZYKZ+HRI7G4r6DAZgo013GORfkL3/aw3MP/NIY7JjMkQ==, tarball: https://npm.pkg.github.com/download/@upfluence/oss-components/5.0.0/bab775a99da32d437bc2cb9907a3ebc3cce7985f}
+  '@upfluence/oss-components@5.1.4':
+    resolution: {integrity: sha512-7I0ljJAj5T5NF0HDf1KUjk+1iVnFL2ZFp/YW2Wh4+kycU0FEYB251PzT/6BmEtu1cSyPmMvutVABkItCwwzYxg==, tarball: https://npm.pkg.github.com/download/@upfluence/oss-components/5.1.4/d8dd8fb83f0853e9ba581b04be79ada72f97a71b}
     engines: {node: '>= 24'}
     peerDependencies:
       '@ember/test-helpers': ^4.0.0 || ^5.0.0
@@ -8167,7 +8159,7 @@ snapshots:
       - '@glint/template'
       - supports-color
 
-  '@upfluence/oss-components@5.0.0(@babel/core@7.26.0)(@ember/test-helpers@5.7.0(@babel/core@7.26.0))(@glimmer/component@1.1.2(@babel/core@7.26.0))(@glimmer/tracking@1.1.2)(ember-intl@6.5.6(@ember/test-helpers@5.7.0(@babel/core@7.26.0))(typescript@5.9.3)(webpack@5.97.1))(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5))(ember-template-lint@3.16.0)(qunit-dom@3.6.0)(qunit@2.23.1)(sinon@22.1.0)':
+  '@upfluence/oss-components@5.1.4(@babel/core@7.26.0)(@ember/test-helpers@5.7.0(@babel/core@7.26.0))(@glimmer/component@1.1.2(@babel/core@7.26.0))(@glimmer/tracking@1.1.2)(ember-intl@6.5.6(@ember/test-helpers@5.7.0(@babel/core@7.26.0))(typescript@5.9.3)(webpack@5.97.1))(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5))(ember-template-lint@3.16.0)(qunit-dom@3.6.0)(qunit@2.23.1)(sinon@22.1.0)':
     dependencies:
       '@ember/render-modifiers': 4.0.0
       '@ember/test-helpers': 5.7.0(@babel/core@7.26.0)
