@@ -50,13 +50,6 @@ upf_utils:
     error:
       invalid_merge_field: You must use one of the existing variables
 new: new
-processed_features:
-  alert: Rarely Responds
-  default: Responds within {length, plural, =1 {1 hour} other {# hours}}
-  lda_compliant: LDA Compliant
-  tooltip_alert: Does not always respond to emails received
-  tooltip_regular: Average influencer email response time
-  tooltip_positive: Average influencer email response time
 logo_maker:
   color_selector:
     label: Color
