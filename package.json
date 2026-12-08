@@ -9,8 +9,7 @@
     "ember-addon"
   ],
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "tag": "beta"
+    "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
     "build": "ember build --environment=production",
