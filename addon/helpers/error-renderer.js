@@ -7,8 +7,6 @@ export default Helper.extend({
   compute(params) {
     const [error] = params;
 
-    if (typeof error === 'string') return error;
-
-    return this.intl.t(`${error.resource}.${error.field}.${error.code}`);
+    return typeof error === 'string' ? error : this.intl.t(`${error.resource}.${error.field}.${error.code}`);
   }
 });

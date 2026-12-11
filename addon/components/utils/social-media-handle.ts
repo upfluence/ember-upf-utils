@@ -70,10 +70,10 @@ export default class UtilsSocialMediaHandle extends Component<UtilsSocialMediaHa
 
   @action
   checkEnterKey(event: KeyboardEvent): void {
-    if (event && event.key === 'Enter') {
-      this.reformatInput();
-      this.notifyChanges();
-    }
+    if (!(event && event.key === 'Enter')) return;
+
+    this.reformatInput();
+    this.notifyChanges();
   }
 
   @action
@@ -89,11 +89,11 @@ export default class UtilsSocialMediaHandle extends Component<UtilsSocialMediaHa
   private _initArguments(): void {
     this.selectedNetwork =
       SOCIAL_MEDIA_NETWORKS.find((network) => this.args.socialNetwork === network.name) || SOCIAL_MEDIA_NETWORKS[0];
-    if (this.args.handle) {
-      this.handle = this.args.handle;
-      this.reformatInput();
-      this.notifyChanges();
-    }
+    if (!this.args.handle) return;
+
+    this.handle = this.args.handle;
+    this.reformatInput();
+    this.notifyChanges();
   }
 
   private cleanHandleFormatting(handle: string): string {

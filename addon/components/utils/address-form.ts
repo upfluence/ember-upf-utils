@@ -144,9 +144,7 @@ export default class extends Component<UtilsAddressFormArgs> {
   @action
   validatePhoneSubmit(): Feedback | undefined {
     const presenceFeedback = this.validateFieldPresence('phone');
-    if (presenceFeedback) return presenceFeedback;
-
-    return this.validatePhoneFormat();
+    return presenceFeedback ? presenceFeedback : this.validatePhoneFormat();
   }
 
   @action

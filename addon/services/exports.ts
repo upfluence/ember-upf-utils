@@ -76,11 +76,7 @@ export default class ExportsService extends Service {
       method: 'POST',
       headers,
       body: JSON.stringify(payload)
-    }).then((response) => {
-      if (!response.ok) return Promise.reject();
-
-      return response.json();
-    });
+    }).then((response) => (!response.ok ? Promise.reject() : response.json()));
   }
 
   getFileExportURL(
@@ -119,22 +115,16 @@ export default class ExportsService extends Service {
     return fetch(`${this._exportURL}/export/file/limit`, {
       headers: this._baseHeaders,
       method: 'GET'
-    }).then((response) => {
-      if (!response.ok) return Promise.reject();
-
-      return response.json().then((data: { limit: number; spent: number }) => callback(data));
-    });
+    }).then((response) =>
+      !response.ok ? Promise.reject() : response.json().then((data: { limit: number; spent: number }) => callback(data))
+    );
   }
 
   getAvailableExports(): Promise<any> {
     return fetch(`${this._exportURL}/discovery`, {
       headers: this._baseHeaders,
       method: 'GET'
-    }).then((response) => {
-      if (!response.ok) return Promise.reject();
-
-      return response.json();
-    });
+    }).then((response) => (!response.ok ? Promise.reject() : response.json()));
   }
 
   searchEntities(keyword: string, entityTypes: string[] = []): Promise<any> {
@@ -147,11 +137,7 @@ export default class ExportsService extends Service {
     return fetch(`${this._exportURL}/entities?${new URLSearchParams(Object.entries(params)).toString()}`, {
       method: 'GET',
       headers: this._baseHeaders
-    }).then((response) => {
-      if (!response.ok) return Promise.reject();
-
-      return response.json();
-    });
+    }).then((response) => (!response.ok ? Promise.reject() : response.json()));
   }
 
   createEntity(data: object, callback: (response: any) => void): Promise<any> {
@@ -162,11 +148,7 @@ export default class ExportsService extends Service {
       method: 'POST',
       headers,
       body: JSON.stringify(data)
-    }).then((response) => {
-      if (!response.ok) return Promise.reject();
-
-      return response.json().then((entity) => callback(entity));
-    });
+    }).then((response) => (!response.ok ? Promise.reject() : response.json().then((entity) => callback(entity))));
   }
 }
 

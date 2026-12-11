@@ -163,18 +163,18 @@ module('Unit | Service | activity-watcher', function (hooks) {
           assert.strictEqual(this.toastErrorStub.firstCall.args[1], testCase.wantErrorTitle);
         }
 
-        if (testCase.wantInfoTitle || testCase.wantInfoMessage) {
-          assert.strictEqual(
-            this.toastInfoStub.firstCall.args[0].toString(),
-            this.intl
-              .t(`notifications.${testCase.notification.notification_type}.description`, {
-                ...testCase.notification.data,
-                htmlSafe: true
-              })
-              .toString()
-          );
-          assert.strictEqual(this.toastInfoStub.firstCall.args[1], testCase.wantInfoTitle);
-        }
+        if (!(testCase.wantInfoTitle || testCase.wantInfoMessage)) return;
+
+        assert.strictEqual(
+          this.toastInfoStub.firstCall.args[0].toString(),
+          this.intl
+            .t(`notifications.${testCase.notification.notification_type}.description`, {
+              ...testCase.notification.data,
+              htmlSafe: true
+            })
+            .toString()
+        );
+        assert.strictEqual(this.toastInfoStub.firstCall.args[1], testCase.wantInfoTitle);
       });
     });
   });

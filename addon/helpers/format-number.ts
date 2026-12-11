@@ -31,9 +31,7 @@ function getFormatter(number: number): Intl.NumberFormat {
 export function formatNumber(params: (number | null | undefined)[]): string {
   const number = params[0];
 
-  if (number === null || number === undefined || isNaN(number)) return '-';
-
-  return getFormatter(number).format(number);
+  return number === null || number === undefined || isNaN(number) ? '-' : getFormatter(number).format(number);
 }
 
 export default buildHelper(formatNumber);

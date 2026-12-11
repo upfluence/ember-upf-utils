@@ -174,9 +174,7 @@ export default class ActivityWatcher extends Service {
   private buildNotification(evt: NotificationEvent): RenderedNotification | null {
     const renderer = renderersByNotificationType[evt.payload.notification_type];
 
-    if (!renderer) return null;
-
-    return renderer(evt.payload.data, this.intl || {});
+    return !renderer ? null : renderer(evt.payload.data, this.intl || {});
   }
 }
 

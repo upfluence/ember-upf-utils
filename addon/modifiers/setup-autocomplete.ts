@@ -85,10 +85,10 @@ export default class SetupAutocompleteModifier extends Modifier<SetupAutocomplet
     );
     this.callback = callback;
 
-    if (!this.targetElement) {
-      this.setupTargetElement(element, input);
-      this.setupAutoComplete();
-    }
+    if (this.targetElement) return;
+
+    this.setupTargetElement(element, input);
+    this.setupAutoComplete();
   }
 
   private setupTargetElement(element: HTMLElement, input: HTMLInputElement): void {
