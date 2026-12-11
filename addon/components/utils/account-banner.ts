@@ -15,10 +15,10 @@ export type Alert = {
   plain?: boolean;
   link?:
     | { label: string; href: string; target?: string }
-    | { label: string; onClick: (e: PointerEvent) => unknown };
+    | { label: string; onClick: (event: PointerEvent) => unknown };
 };
 
-interface UtilsAccountBannerArgs {
+interface UtilitiesAccountBannerArgs {
   icon?: string;
   image?: string;
   title?: string;
@@ -37,7 +37,7 @@ interface UtilsAccountBannerArgs {
   required?: boolean;
 }
 
-export default class extends Component<UtilsAccountBannerArgs> {
+export default class extends Component<UtilitiesAccountBannerArgs> {
   @tracked displaySelectableItems: boolean = false;
 
   get feedbackMessage(): FeedbackMessage | undefined {
@@ -77,10 +77,10 @@ export default class extends Component<UtilsAccountBannerArgs> {
   }
 
   @action
-  toggleSelectionDropdown(e: MouseEvent): void {
+  toggleSelectionDropdown(event: MouseEvent): void {
     if (!this.canSelectItem || this.args.readonly) return;
-    if ((e.target as Element).closest('.upf-floating-menu')) return;
-    e.stopPropagation();
+    if ((event.target as Element).closest('.upf-floating-menu')) return;
+    event.stopPropagation();
     this.displaySelectableItems = !this.displaySelectableItems;
   }
 
@@ -90,15 +90,12 @@ export default class extends Component<UtilsAccountBannerArgs> {
   }
 
   @action
-  onClick(e: PointerEvent): void {
+  onClick(event: PointerEvent): void {
     const link = this.args.alert?.link;
 
     if (!link) return;
 
-    if ('onClick' in link) {
-      link.onClick(e);
-    } else {
-      window.open(link.href, link.target ?? '_blank');
-    }
+    if ('onClick' in link) link.onClick(event);
+    else window.open(link.href, link.target ?? '_blank');
   }
 }

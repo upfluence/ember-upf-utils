@@ -17,7 +17,7 @@ export type UtmFields = {
 const UTM_FIELDS = ['utmSource', 'utmMedium', 'utmCampaign'] as const;
 type UtmField = (typeof UTM_FIELDS)[number];
 
-interface UtilsUtmLinkBuilderArgs {
+interface UtilitiesUtmLinkBuilderArgs {
   url: string;
   title?: string;
   subtitle?: string;
@@ -27,7 +27,7 @@ interface UtilsUtmLinkBuilderArgs {
   onChange(url: string, utmsEnabled: boolean, formValid: boolean, utmFields: UtmFields): void;
 }
 
-export default class UtilsUtmLinkBuilder extends Component<UtilsUtmLinkBuilderArgs> {
+export default class UtilitiesUtmLinkBuilder extends Component<UtilitiesUtmLinkBuilderArgs> {
   @service declare intl: IntlService;
 
   @tracked utmsEnabled: boolean = false;
@@ -36,7 +36,7 @@ export default class UtilsUtmLinkBuilder extends Component<UtilsUtmLinkBuilderAr
   @tracked utmCampaign: string = '';
   @tracked validationErrors: Record<string, FeedbackMessage> = {};
 
-  constructor(owner: unknown, args: UtilsUtmLinkBuilderArgs) {
+  constructor(owner: unknown, args: UtilitiesUtmLinkBuilderArgs) {
     super(owner, args);
 
     scheduleOnce('afterRender', this, this.initializeUTMParams);
@@ -128,12 +128,12 @@ export default class UtilsUtmLinkBuilder extends Component<UtilsUtmLinkBuilderAr
 
   get blankValidationErrors(): Record<string, FeedbackMessage> {
     return UTM_FIELDS.reduce<Record<string, FeedbackMessage>>((errors, utmField) => {
-      if (isBlank(this[utmField])) {
+      if (isBlank(this[utmField]))
         errors[utmField] = {
           type: 'error',
           value: this.intl.t('utms.errors.blank_field')
         };
-      }
+
       return errors;
     }, {});
   }

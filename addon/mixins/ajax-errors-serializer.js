@@ -3,28 +3,22 @@ import { isBlank } from '@ember/utils';
 
 export default Mixin.create({
   extractErrors(store, typeClass, payload /*, id */) {
-    if (!payload || typeof payload !== 'object' || !payload.errors) {
-      return payload;
-    }
+    if (!payload || typeof payload !== 'object' || !payload.errors) return payload;
 
-    let defaultsErrors = this._super(arguments) || {};
+    const defaultsErrors = this._super(arguments) || {};
 
-    let errors = this.arrayToHash(payload.errors);
+    const errors = this.arrayToHash(payload.errors);
 
     typeClass.eachAttribute((name) => {
-      let key = this.keyForAttribute(name, 'deserialize');
+      const key = this.keyForAttribute(name, 'deserialize');
       // undersore / camelCase
-      let validKey = key !== name ? name : key;
+      const validKey = key !== name ? name : key;
 
-      if (!errors[key]) {
-        return;
-      }
+      if (!errors[key]) return;
 
-      let { resource, field, code } = errors[key];
+      const { resource, field, code } = errors[key];
 
-      if (!defaultsErrors[validKey]) {
-        defaultsErrors[validKey] = [];
-      }
+      if (!defaultsErrors[validKey]) defaultsErrors[validKey] = [];
 
       defaultsErrors[validKey].push(`${resource}.${field}.${code}`);
     });
@@ -33,16 +27,12 @@ export default Mixin.create({
   },
 
   arrayToHash(errors) {
-    if (isBlank(errors)) {
-      return {};
-    }
+    if (isBlank(errors)) return {};
 
-    return errors.reduce((acc, err) => {
-      if (err.detail && err.detail.field) {
-        acc[err.detail.field] = err.detail;
-      }
+    return errors.reduce((accumulator, error) => {
+      if (error.detail && error.detail.field) accumulator[error.detail.field] = error.detail;
 
-      return acc;
+      return accumulator;
     }, {});
   }
 });

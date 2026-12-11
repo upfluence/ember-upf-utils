@@ -5,12 +5,11 @@ export default Mixin.create({
   session: service(),
 
   get headers() {
-    let headers = {};
+    const headers = {};
     const authToken = this.get('session.data.authenticated.access_token');
 
-    if (authToken) {
-      headers['Authorization'] = `Bearer ${authToken}`;
-    }
+    if (authToken) headers.Authorization = `Bearer ${authToken}`;
+
     return headers;
   }
 });

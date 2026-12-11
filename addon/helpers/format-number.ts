@@ -28,14 +28,10 @@ function getFormatter(number: number): Intl.NumberFormat {
   return new Intl.NumberFormat(['en-EN', 'fr-FR'], options);
 }
 
-export function formatNumber(params: Array<number | null | undefined>): string {
+export function formatNumber(params: (number | null | undefined)[]): string {
   const number = params[0];
 
-  if (number === null || number === undefined || isNaN(number)) {
-    return '-';
-  }
-
-  return getFormatter(number).format(number);
+  return number === null || number === undefined || isNaN(number) ? '-' : getFormatter(number).format(number);
 }
 
 export default buildHelper(formatNumber);

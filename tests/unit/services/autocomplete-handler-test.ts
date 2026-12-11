@@ -54,10 +54,10 @@ module('Unit | Service | autocomplete-handler', function (hooks) {
     test('MockLoader importLibrary returns places library', async function (assert) {
       const service = this.owner.lookup('service:autocomplete-handler') as unknown as AutocompleteHandlerServiceMock;
       const loader = service.getLoader();
-      const placesLib = await loader.importLibrary('places');
+      const placesLibrary = await loader.importLibrary('places');
 
-      assert.ok(placesLib);
-      assert.ok(placesLib.Autocomplete);
+      assert.ok(placesLibrary);
+      assert.ok(placesLibrary.Autocomplete);
     });
 
     test('MockLoader can be accessed for test assertions', function (assert) {

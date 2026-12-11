@@ -4,7 +4,7 @@ import { scheduleOnce } from '@ember/runloop';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
-interface UtilsSocialMediaHandleArgs {
+interface UtilitiesSocialMediaHandleArgs {
   socialNetwork: string;
   handle: string;
   errorMessage?: string;
@@ -32,7 +32,7 @@ const SOCIAL_MEDIA_ICONS: Record<string, string> = {
   youtube: 'fa-youtube'
 };
 
-export default class UtilsSocialMediaHandle extends Component<UtilsSocialMediaHandleArgs> {
+export default class UtilitiesSocialMediaHandle extends Component<UtilitiesSocialMediaHandleArgs> {
   @tracked selectorShown: boolean = false;
   @tracked selectedNetwork: SocialNetworkData = SOCIAL_MEDIA_NETWORKS[0];
   @tracked handle: string = '';
@@ -40,7 +40,7 @@ export default class UtilsSocialMediaHandle extends Component<UtilsSocialMediaHa
   socialMediaNetworks: SocialNetworkData[] = SOCIAL_MEDIA_NETWORKS;
   socialMediaIcons: Record<string, string> = SOCIAL_MEDIA_ICONS;
 
-  constructor(owner: unknown, args: UtilsSocialMediaHandleArgs) {
+  constructor(owner: unknown, args: UtilitiesSocialMediaHandleArgs) {
     super(owner, args);
 
     assert('[Utils::SocialMediaHandle] The @onChange parameter is mandatory', typeof args.onChange === 'function');
@@ -49,8 +49,8 @@ export default class UtilsSocialMediaHandle extends Component<UtilsSocialMediaHa
   }
 
   @action
-  toggleSelector(e: PointerEvent): void {
-    e?.stopPropagation();
+  toggleSelector(event: PointerEvent): void {
+    event?.stopPropagation();
     this.selectorShown = !this.selectorShown;
   }
 
@@ -70,10 +70,10 @@ export default class UtilsSocialMediaHandle extends Component<UtilsSocialMediaHa
 
   @action
   checkEnterKey(event: KeyboardEvent): void {
-    if (event && event.key === 'Enter') {
-      this.reformatInput();
-      this.notifyChanges();
-    }
+    if (!(event && event.key === 'Enter')) return;
+
+    this.reformatInput();
+    this.notifyChanges();
   }
 
   @action
@@ -89,11 +89,11 @@ export default class UtilsSocialMediaHandle extends Component<UtilsSocialMediaHa
   private _initArguments(): void {
     this.selectedNetwork =
       SOCIAL_MEDIA_NETWORKS.find((network) => this.args.socialNetwork === network.name) || SOCIAL_MEDIA_NETWORKS[0];
-    if (this.args.handle) {
-      this.handle = this.args.handle;
-      this.reformatInput();
-      this.notifyChanges();
-    }
+    if (!this.args.handle) return;
+
+    this.handle = this.args.handle;
+    this.reformatInput();
+    this.notifyChanges();
   }
 
   private cleanHandleFormatting(handle: string): string {
@@ -107,9 +107,7 @@ export default class UtilsSocialMediaHandle extends Component<UtilsSocialMediaHa
     if (!this.isUrlValid(this.handle)) {
       this.handle = this.handle.replace('@', '');
       this.handle = this.selectedNetwork.formattedUrl.replace('{handle}', this.handle);
-    } else {
-      this.cleanUrl();
-    }
+    } else this.cleanUrl();
   }
 
   private cleanUrl(): void {

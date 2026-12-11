@@ -22,7 +22,7 @@ module('Integration | Component | utils/product-row', function (hooks) {
         { name: 'Medium', available: true },
         { name: 'Large', available: false }
       ],
-      providerProductId: 4791551229996,
+      providerProductId: 4_791_551_229_996,
       imageUrl:
         'https://cdn.shopify.com/s/files/1/0363/6694/2252/products/Giorgio-Armani-Rouge-dArmani-Lipstick.jpg?v=1585157413'
     } as object);
