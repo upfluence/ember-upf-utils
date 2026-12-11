@@ -16,7 +16,7 @@ export type Alert = {
   link?: { label: string; href: string; target?: string } | { label: string; onClick: (e: PointerEvent) => unknown };
 };
 
-interface UtilsAccountBannerArgs {
+interface UtilitiesAccountBannerArgs {
   icon?: string;
   image?: string;
   title?: string;
@@ -35,7 +35,7 @@ interface UtilsAccountBannerArgs {
   required?: boolean;
 }
 
-export default class extends Component<UtilsAccountBannerArgs> {
+export default class extends Component<UtilitiesAccountBannerArgs> {
   @tracked displaySelectableItems: boolean = false;
 
   get feedbackMessage(): FeedbackMessage | undefined {

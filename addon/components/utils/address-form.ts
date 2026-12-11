@@ -23,7 +23,7 @@ import type { AddressKey, FocusableInput, ProvinceData } from './address-form-ut
 export { ADDRESS_FORM_FIELD_CONTROL_NAMES, ADDRESS_FORM_FIELD_ORDER } from './address-form-utils';
 export type { AddressFormField } from './address-form-utils';
 
-interface UtilsAddressFormArgs {
+interface UtilitiesAddressFormArgs {
   address: any;
   usePhoneNumberInput?: boolean;
   hideNameAttrs?: boolean;
@@ -36,7 +36,7 @@ interface UtilsAddressFormArgs {
   onChange?(address: any, isValid: boolean): void;
 }
 
-export default class extends Component<UtilsAddressFormArgs> {
+export default class extends Component<UtilitiesAddressFormArgs> {
   @service declare intl: IntlService;
 
   @tracked formInstance?: FormInstance;
@@ -51,7 +51,7 @@ export default class extends Component<UtilsAddressFormArgs> {
   addressKey: AddressKey = 'address';
   validatedAddressFields = [...BASE_VALIDATED_ADDRESS_FIELDS];
 
-  constructor(owner: unknown, args: UtilsAddressFormArgs) {
+  constructor(owner: unknown, args: UtilitiesAddressFormArgs) {
     super(owner, args);
     if (args.addressKey) this.addressKey = args.addressKey;
     this.validatedAddressFieldsHandler();
@@ -177,19 +177,19 @@ export default class extends Component<UtilsAddressFormArgs> {
   private checkAddressValidity(): boolean {
     if (!isEmpty(this.provincesForCountry) && isEmpty(get(this.args.address, 'state'))) return false;
 
-    return !this.validatedAddressFields.some((addressAttr: string) => {
-      const fieldValue: string = get(this.args.address, addressAttr) || '';
+    return !this.validatedAddressFields.some((addressAttribute: string) => {
+      const fieldValue: string = get(this.args.address, addressAttribute) || '';
       const invalidPhone =
-        addressAttr === 'phone' &&
+        addressAttribute === 'phone' &&
         (this.args.usePhoneNumberInput
           ? !isEmpty(this.phoneNumber) && !this.validPhoneNumber
           : !this.isPhoneFormatValid(fieldValue));
-      const shortAddress = addressAttr === `${this.addressKey}1` && fieldValue.length < 3;
-      const invalidCountryCode = addressAttr === 'countryCode' && fieldValue.length > 2;
-      const invalidZipcode = addressAttr === 'zipcode' && fieldValue.length > 255;
+      const shortAddress = addressAttribute === `${this.addressKey}1` && fieldValue.length < 3;
+      const invalidCountryCode = addressAttribute === 'countryCode' && fieldValue.length > 2;
+      const invalidZipcode = addressAttribute === 'zipcode' && fieldValue.length > 255;
 
       return (
-        this.isFieldValueEmpty(addressAttr) || shortAddress || invalidCountryCode || invalidZipcode || invalidPhone
+        this.isFieldValueEmpty(addressAttribute) || shortAddress || invalidCountryCode || invalidZipcode || invalidPhone
       );
     });
   }

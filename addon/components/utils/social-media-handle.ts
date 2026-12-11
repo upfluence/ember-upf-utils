@@ -4,7 +4,7 @@ import { scheduleOnce } from '@ember/runloop';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
-interface UtilsSocialMediaHandleArgs {
+interface UtilitiesSocialMediaHandleArgs {
   socialNetwork: string;
   handle: string;
   errorMessage?: string;
@@ -32,7 +32,7 @@ const SOCIAL_MEDIA_ICONS: Record<string, string> = {
   youtube: 'fa-youtube'
 };
 
-export default class UtilsSocialMediaHandle extends Component<UtilsSocialMediaHandleArgs> {
+export default class UtilitiesSocialMediaHandle extends Component<UtilitiesSocialMediaHandleArgs> {
   @tracked selectorShown: boolean = false;
   @tracked selectedNetwork: SocialNetworkData = SOCIAL_MEDIA_NETWORKS[0];
   @tracked handle: string = '';
@@ -40,7 +40,7 @@ export default class UtilsSocialMediaHandle extends Component<UtilsSocialMediaHa
   socialMediaNetworks: SocialNetworkData[] = SOCIAL_MEDIA_NETWORKS;
   socialMediaIcons: Record<string, string> = SOCIAL_MEDIA_ICONS;
 
-  constructor(owner: unknown, args: UtilsSocialMediaHandleArgs) {
+  constructor(owner: unknown, args: UtilitiesSocialMediaHandleArgs) {
     super(owner, args);
 
     assert('[Utils::SocialMediaHandle] The @onChange parameter is mandatory', typeof args.onChange === 'function');

@@ -6,9 +6,9 @@ export function nameInitials(params) {
   return text
     .replace(/\s[^a-z]/gi, '')
     .split(' ')
-    .reduce((acc, word) => {
-      acc.push(word[0]);
-      return acc;
+    .reduce((accumulator, word) => {
+      accumulator.push(word[0]);
+      return accumulator;
     }, [])
     .slice(0, 2)
     .join(String.fromCharCode(0x20_0a).toString());

@@ -29,10 +29,10 @@ export default Mixin.create({
   arrayToHash(errors) {
     if (isBlank(errors)) return {};
 
-    return errors.reduce((acc, err) => {
-      if (err.detail && err.detail.field) acc[err.detail.field] = err.detail;
+    return errors.reduce((accumulator, error) => {
+      if (error.detail && error.detail.field) accumulator[error.detail.field] = error.detail;
 
-      return acc;
+      return accumulator;
     }, {});
   }
 });

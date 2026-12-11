@@ -20,7 +20,7 @@ interface TemplatedInputGroupArgs {
   onChange(value: string, isValid: boolean): void;
 }
 
-export default class UtilsTemplatedInputGroup extends Component<TemplatedInputGroupArgs> {
+export default class UtilitiesTemplatedInputGroup extends Component<TemplatedInputGroupArgs> {
   @service declare intl: IntlService;
 
   @tracked displayTemplateVariables = false;
@@ -142,8 +142,8 @@ export default class UtilsTemplatedInputGroup extends Component<TemplatedInputGr
   }
 
   @action
-  registerInsertVariableLink(el: HTMLElement): void {
-    this.insertVariableLink = el;
+  registerInsertVariableLink(element: HTMLElement): void {
+    this.insertVariableLink = element;
   }
 
   preventBlur(e: MouseEvent): void {

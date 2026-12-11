@@ -139,8 +139,8 @@ export default class ActivityWatcher extends Service {
     if (this._observer) return;
 
     this._observer = this.eventsService.watch(prefixPath('/notification'));
-    this._observer.subscribe((evt: NotificationEvent) => {
-      this.processEvent(evt);
+    this._observer.subscribe((notificationEvent: NotificationEvent) => {
+      this.processEvent(notificationEvent);
     });
   }
 
@@ -151,30 +151,30 @@ export default class ActivityWatcher extends Service {
     this._observer = null;
   }
 
-  private processEvent(evt: NotificationEvent): void {
-    if (evt.payload.read) return;
+  private processEvent(notificationEvent: NotificationEvent): void {
+    if (notificationEvent.payload.read) return;
 
-    const notif = this.buildNotification(evt);
+    const notif = this.buildNotification(notificationEvent);
 
     if (!notif) return;
 
-    let toastOpts: ToastOptions | undefined = {};
-    if (notif.avatarUrl) toastOpts = { badge: { image: notif.avatarUrl } };
+    let toastOptions: ToastOptions | undefined = {};
+    if (notif.avatarUrl) toastOptions = { badge: { image: notif.avatarUrl } };
 
     switch (notif.type) {
       case 'info':
-        this.toast.info(notif.message, notif.title, toastOpts);
+        this.toast.info(notif.message, notif.title, toastOptions);
         break;
       case 'error':
-        this.toast.error(notif.message, notif.title, toastOpts);
+        this.toast.error(notif.message, notif.title, toastOptions);
         break;
     }
   }
 
-  private buildNotification(evt: NotificationEvent): RenderedNotification | null {
-    const renderer = renderersByNotificationType[evt.payload.notification_type];
+  private buildNotification(notificationEvent: NotificationEvent): RenderedNotification | null {
+    const renderer = renderersByNotificationType[notificationEvent.payload.notification_type];
 
-    return !renderer ? null : renderer(evt.payload.data, this.intl || {});
+    return !renderer ? null : renderer(notificationEvent.payload.data, this.intl || {});
   }
 }
 
