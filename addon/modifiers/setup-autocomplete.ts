@@ -109,7 +109,7 @@ export default class SetupAutocompleteModifier extends Modifier<SetupAutocomplet
     const wrapper = document.createElement('div');
     wrapper.classList.add(AUTOCOMPLETE_CONTAINER_CLASS);
 
-    parentNode.insertBefore(wrapper, input);
+    input.before(wrapper);
     wrapper.appendChild(input);
 
     this.createdWrapper = true;

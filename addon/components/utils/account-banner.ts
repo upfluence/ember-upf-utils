@@ -13,7 +13,9 @@ export type Alert = {
   title?: string;
   subtitle?: string;
   plain?: boolean;
-  link?: { label: string; href: string; target?: string } | { label: string; onClick: (e: PointerEvent) => unknown };
+  link?:
+    | { label: string; href: string; target?: string }
+    | { label: string; onClick: (event: PointerEvent) => unknown };
 };
 
 interface UtilitiesAccountBannerArgs {
@@ -75,10 +77,10 @@ export default class extends Component<UtilitiesAccountBannerArgs> {
   }
 
   @action
-  toggleSelectionDropdown(e: MouseEvent): void {
+  toggleSelectionDropdown(event: MouseEvent): void {
     if (!this.canSelectItem || this.args.readonly) return;
-    if ((e.target as Element).closest('.upf-floating-menu')) return;
-    e.stopPropagation();
+    if ((event.target as Element).closest('.upf-floating-menu')) return;
+    event.stopPropagation();
     this.displaySelectableItems = !this.displaySelectableItems;
   }
 
@@ -88,12 +90,12 @@ export default class extends Component<UtilitiesAccountBannerArgs> {
   }
 
   @action
-  onClick(e: PointerEvent): void {
+  onClick(event: PointerEvent): void {
     const link = this.args.alert?.link;
 
     if (!link) return;
 
-    if ('onClick' in link) link.onClick(e);
+    if ('onClick' in link) link.onClick(event);
     else window.open(link.href, link.target ?? '_blank');
   }
 }

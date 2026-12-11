@@ -82,8 +82,8 @@ export default class UtilitiesTemplatedInputGroup extends Component<TemplatedInp
   }
 
   @action
-  insertVariable(variable: string, e: Event): void {
-    e.stopPropagation();
+  insertVariable(variable: string, event: Event): void {
+    event.stopPropagation();
     const formattedVariable = `{{${variable}}}`;
 
     if (this.isVariableFormat) this.inputValue = this._inputValue.replace(VARIABLE_REGEX, formattedVariable);
@@ -115,29 +115,29 @@ export default class UtilitiesTemplatedInputGroup extends Component<TemplatedInp
   }
 
   @action
-  toggleTemplateVariables(e: MouseEvent): void {
-    e.stopPropagation();
-    e.preventDefault();
+  toggleTemplateVariables(event: MouseEvent): void {
+    event.stopPropagation();
+    event.preventDefault();
     if (this.args.disabled) return;
     this.displayTemplateVariables = !this.displayTemplateVariables;
   }
 
   @action
-  closeTemplateVariables(_: HTMLElement, e: MouseEvent): void {
+  closeTemplateVariables(_: HTMLElement, event: MouseEvent): void {
     if (!this.displayTemplateVariables) return;
     const isTargetTriggered =
       this.insertVariableLink &&
-      (this.insertVariableLink === e.target || this.insertVariableLink.contains(e.target as HTMLElement));
+      (this.insertVariableLink === event.target || this.insertVariableLink.contains(event.target as HTMLElement));
     if (isTargetTriggered) {
-      this.toggleTemplateVariables(e);
+      this.toggleTemplateVariables(event);
       return;
     }
     this.displayTemplateVariables = false;
   }
 
   @action
-  registerInput(e: HTMLElement): void {
-    this.inputElement = e.querySelector('input');
+  registerInput(element: HTMLElement): void {
+    this.inputElement = element.querySelector('input');
     this._inputValue = this.inputElement?.value ?? this.inputValue;
   }
 
@@ -146,7 +146,7 @@ export default class UtilitiesTemplatedInputGroup extends Component<TemplatedInp
     this.insertVariableLink = element;
   }
 
-  preventBlur(e: MouseEvent): void {
-    e.preventDefault();
+  preventBlur(event: MouseEvent): void {
+    event.preventDefault();
   }
 }

@@ -158,8 +158,7 @@ export default class ActivityWatcher extends Service {
 
     if (!notif) return;
 
-    let toastOptions: ToastOptions | undefined = {};
-    if (notif.avatarUrl) toastOptions = { badge: { image: notif.avatarUrl } };
+    const toastOptions: ToastOptions = notif.avatarUrl ? { badge: { image: notif.avatarUrl } } : {};
 
     switch (notif.type) {
       case 'info':
@@ -174,7 +173,7 @@ export default class ActivityWatcher extends Service {
   private buildNotification(notificationEvent: NotificationEvent): RenderedNotification | null {
     const renderer = renderersByNotificationType[notificationEvent.payload.notification_type];
 
-    return !renderer ? null : renderer(notificationEvent.payload.data, this.intl || {});
+    return renderer ? renderer(notificationEvent.payload.data, this.intl || {}) : null;
   }
 }
 

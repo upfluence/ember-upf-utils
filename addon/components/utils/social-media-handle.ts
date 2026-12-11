@@ -49,8 +49,8 @@ export default class UtilitiesSocialMediaHandle extends Component<UtilitiesSocia
   }
 
   @action
-  toggleSelector(e: PointerEvent): void {
-    e?.stopPropagation();
+  toggleSelector(event: PointerEvent): void {
+    event?.stopPropagation();
     this.selectorShown = !this.selectorShown;
   }
 
