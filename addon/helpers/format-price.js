@@ -14,7 +14,7 @@ const defaultOptions = {
 
 export function formatPrice(params, namedArgs = {}) {
   let price = params[0];
-  let options = { ...defaultOptions, ...namedArgs };
+  const options = { ...defaultOptions, ...namedArgs };
 
   price = price * options.rate;
 

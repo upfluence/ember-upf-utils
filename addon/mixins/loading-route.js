@@ -9,7 +9,7 @@ export default Mixin.create({
   },
 
   _loadNextPage() {
-    let self = this;
+    const self = this;
     this.set('_loadingMore', true);
     this._notifyInfinityModelLoading();
     return this._requestNextPage()

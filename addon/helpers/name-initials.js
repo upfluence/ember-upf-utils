@@ -1,8 +1,8 @@
 import Helper from '@ember/component/helper';
 
 export function nameInitials(params) {
-  let [name] = params;
-  let text = name.trim().toLowerCase();
+  const [name] = params;
+  const text = name.trim().toLowerCase();
   return text
     .replace(/\s[^a-z]/gi, '')
     .split(' ')

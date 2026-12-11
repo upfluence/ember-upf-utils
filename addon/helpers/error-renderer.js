@@ -5,7 +5,7 @@ export default Helper.extend({
   intl: service(),
 
   compute(params) {
-    let [error] = params;
+    const [error] = params;
 
     if (typeof error === 'string') return error;
 
