@@ -3,9 +3,7 @@ import { isBlank } from '@ember/utils';
 
 export default Mixin.create({
   extractErrors(store, typeClass, payload /*, id */) {
-    if (!payload || typeof payload !== 'object' || !payload.errors) {
-      return payload;
-    }
+    if (!payload || typeof payload !== 'object' || !payload.errors) return payload;
 
     let defaultsErrors = this._super(arguments) || {};
 
@@ -16,15 +14,11 @@ export default Mixin.create({
       // undersore / camelCase
       let validKey = key !== name ? name : key;
 
-      if (!errors[key]) {
-        return;
-      }
+      if (!errors[key]) return;
 
       let { resource, field, code } = errors[key];
 
-      if (!defaultsErrors[validKey]) {
-        defaultsErrors[validKey] = [];
-      }
+      if (!defaultsErrors[validKey]) defaultsErrors[validKey] = [];
 
       defaultsErrors[validKey].push(`${resource}.${field}.${code}`);
     });
@@ -33,14 +27,10 @@ export default Mixin.create({
   },
 
   arrayToHash(errors) {
-    if (isBlank(errors)) {
-      return {};
-    }
+    if (isBlank(errors)) return {};
 
     return errors.reduce((acc, err) => {
-      if (err.detail && err.detail.field) {
-        acc[err.detail.field] = err.detail;
-      }
+      if (err.detail && err.detail.field) acc[err.detail.field] = err.detail;
 
       return acc;
     }, {});

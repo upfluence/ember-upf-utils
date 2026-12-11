@@ -86,9 +86,8 @@ export default class UtilsTemplatedInputGroup extends Component<TemplatedInputGr
     e.stopPropagation();
     const formattedVariable = `{{${variable}}}`;
 
-    if (this.isVariableFormat) {
-      this.inputValue = this._inputValue.replace(VARIABLE_REGEX, formattedVariable);
-    } else {
+    if (this.isVariableFormat) this.inputValue = this._inputValue.replace(VARIABLE_REGEX, formattedVariable);
+    else {
       const variablePosition = this._inputValue.indexOf('{');
       const cursorPosition = this.inputElement?.selectionStart ?? this._inputValue.length;
 

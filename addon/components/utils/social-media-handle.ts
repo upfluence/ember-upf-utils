@@ -107,9 +107,7 @@ export default class UtilsSocialMediaHandle extends Component<UtilsSocialMediaHa
     if (!this.isUrlValid(this.handle)) {
       this.handle = this.handle.replace('@', '');
       this.handle = this.selectedNetwork.formattedUrl.replace('{handle}', this.handle);
-    } else {
-      this.cleanUrl();
-    }
+    } else this.cleanUrl();
   }
 
   private cleanUrl(): void {

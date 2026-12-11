@@ -8,9 +8,8 @@ export default Mixin.create({
     let headers = {};
     const authToken = this.get('session.data.authenticated.access_token');
 
-    if (authToken) {
-      headers['Authorization'] = `Bearer ${authToken}`;
-    }
+    if (authToken) headers.Authorization = `Bearer ${authToken}`;
+
     return headers;
   }
 });

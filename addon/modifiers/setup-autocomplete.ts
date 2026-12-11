@@ -92,9 +92,8 @@ export default class SetupAutocompleteModifier extends Modifier<SetupAutocomplet
   }
 
   private setupTargetElement(element: HTMLElement, input: HTMLInputElement): void {
-    if (element === input) {
-      this.targetElement = this.createWrapperForInput(input);
-    } else {
+    if (element === input) this.targetElement = this.createWrapperForInput(input);
+    else {
       this.targetElement = element;
       this.targetElement.classList.add(AUTOCOMPLETE_CONTAINER_CLASS);
     }
@@ -104,9 +103,8 @@ export default class SetupAutocompleteModifier extends Modifier<SetupAutocomplet
     const parentNode = input.parentNode;
     assert('[modifier][setup-autocomplete] Input element must have a parent node', parentNode !== null);
 
-    if (parentNode instanceof HTMLElement && parentNode.classList.contains(AUTOCOMPLETE_CONTAINER_CLASS)) {
+    if (parentNode instanceof HTMLElement && parentNode.classList.contains(AUTOCOMPLETE_CONTAINER_CLASS))
       return parentNode;
-    }
 
     const wrapper = document.createElement('div');
     wrapper.classList.add(AUTOCOMPLETE_CONTAINER_CLASS);

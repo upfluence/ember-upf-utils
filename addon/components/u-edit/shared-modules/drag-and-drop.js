@@ -24,7 +24,7 @@ class Module {
   _uploadFile(file) {
     this.uploader.upload(
       {
-        file: file,
+        file,
         privacy: 'public',
         scope: 'anonymous',
         onSuccess: this._onSuccess.bind(this),
@@ -60,11 +60,8 @@ class Module {
   _addLoadingStates() {
     let loadingStates = document.querySelector('.uedit__loading-image-upload');
 
-    if (loadingStates) {
-      loadingStates.classList.remove('uedit__loading-image-upload--hidden');
-    } else {
-      this._createLoadingStates();
-    }
+    if (loadingStates) loadingStates.classList.remove('uedit__loading-image-upload--hidden');
+    else this._createLoadingStates();
   }
 
   _removeLoadingState() {

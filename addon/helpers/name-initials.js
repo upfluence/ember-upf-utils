@@ -11,7 +11,7 @@ export function nameInitials(params) {
       return acc;
     }, [])
     .slice(0, 2)
-    .join(String.fromCharCode(0x200a).toString());
+    .join(String.fromCharCode(0x20_0a).toString());
 }
 
 export default Helper.helper(nameInitials);

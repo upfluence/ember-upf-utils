@@ -3,9 +3,8 @@ import { scheduleOnce } from '@ember/runloop';
 
 export default Mixin.create({
   _notifyInfinityModelLoading() {
-    if (!this.infinityModelLoading) {
-      return;
-    }
+    if (!this.infinityModelLoading) return;
+
     return scheduleOnce('afterRender', this, 'infinityModelLoading');
   },
 

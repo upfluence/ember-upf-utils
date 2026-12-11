@@ -13,9 +13,7 @@ export type Alert = {
   title?: string;
   subtitle?: string;
   plain?: boolean;
-  link?:
-    | { label: string; href: string; target?: string }
-    | { label: string; onClick: (e: PointerEvent) => unknown };
+  link?: { label: string; href: string; target?: string } | { label: string; onClick: (e: PointerEvent) => unknown };
 };
 
 interface UtilsAccountBannerArgs {
@@ -95,10 +93,7 @@ export default class extends Component<UtilsAccountBannerArgs> {
 
     if (!link) return;
 
-    if ('onClick' in link) {
-      link.onClick(e);
-    } else {
-      window.open(link.href, link.target ?? '_blank');
-    }
+    if ('onClick' in link) link.onClick(e);
+    else window.open(link.href, link.target ?? '_blank');
   }
 }

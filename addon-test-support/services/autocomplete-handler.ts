@@ -31,9 +31,8 @@ class MockAutocomplete {
   ) {}
 
   addListener(eventName: string, handler: () => void): void {
-    if (!this.listeners.has(eventName)) {
-      this.listeners.set(eventName, []);
-    }
+    if (!this.listeners.has(eventName)) this.listeners.set(eventName, []);
+
     this.listeners.get(eventName)!.push(handler);
   }
 
@@ -108,53 +107,47 @@ function createSampleAddressComponents(
   const values = { ...defaults, ...overrides };
   const components: MockGoogleAddressComponent[] = [];
 
-  if (values.streetNumber) {
+  if (values.streetNumber)
     components.push({
       types: ['street_number'],
       long_name: values.streetNumber,
       short_name: values.streetNumber
     });
-  }
 
-  if (values.route) {
+  if (values.route)
     components.push({
       types: ['route'],
       long_name: values.route,
       short_name: values.route
     });
-  }
 
-  if (values.subpremise) {
+  if (values.subpremise)
     components.push({
       types: ['subpremise'],
       long_name: values.subpremise,
       short_name: values.subpremise
     });
-  }
 
-  if (values.city) {
+  if (values.city)
     components.push({
       types: ['locality'],
       long_name: values.city,
       short_name: values.city
     });
-  }
 
-  if (values.state) {
+  if (values.state)
     components.push({
       types: ['administrative_area_level_1'],
       long_name: values.state,
       short_name: values.state
     });
-  }
 
-  if (values.zipcode) {
+  if (values.zipcode)
     components.push({
       types: ['postal_code'],
       long_name: values.zipcode,
       short_name: values.zipcode
     });
-  }
 
   components.push({
     types: ['country'],

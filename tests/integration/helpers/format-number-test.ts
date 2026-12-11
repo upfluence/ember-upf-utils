@@ -60,14 +60,14 @@ module('Integration | Helper | format-number', function (hooks) {
     });
 
     test('Applies a M notation to millions', async function (assert) {
-      this.number = 1234567;
+      this.number = 1_234_567;
 
       await render(hbs`<div>{{format-number this.number}}</div>`);
       assert.dom('div').hasText('1.2M');
     });
 
     test('Applies a B notation to billions', async function (assert) {
-      this.number = 1234567890;
+      this.number = 1_234_567_890;
 
       await render(hbs`<div>{{format-number this.number}}</div>`);
       assert.dom('div').hasText('1.2B');

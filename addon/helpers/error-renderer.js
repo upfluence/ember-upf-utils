@@ -7,9 +7,7 @@ export default Helper.extend({
   compute(params) {
     let [error] = params;
 
-    if (typeof error === 'string') {
-      return error;
-    }
+    if (typeof error === 'string') return error;
 
     return this.intl.t(`${error.resource}.${error.field}.${error.code}`);
   }

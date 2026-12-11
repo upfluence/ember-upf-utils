@@ -128,12 +128,12 @@ export default class UtilsUtmLinkBuilder extends Component<UtilsUtmLinkBuilderAr
 
   get blankValidationErrors(): Record<string, FeedbackMessage> {
     return UTM_FIELDS.reduce<Record<string, FeedbackMessage>>((errors, utmField) => {
-      if (isBlank(this[utmField])) {
+      if (isBlank(this[utmField]))
         errors[utmField] = {
           type: 'error',
           value: this.intl.t('utms.errors.blank_field')
         };
-      }
+
       return errors;
     }, {});
   }

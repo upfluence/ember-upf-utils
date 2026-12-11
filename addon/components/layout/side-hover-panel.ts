@@ -19,9 +19,8 @@ export default class SideHoverPanel extends Component<SideHoverPanelArgs> {
 
   get computedClassNames(): string {
     const classes = ['__side-hover-panel'];
-    if (this.args.isOverContent) {
-      classes.push('__side-hover-panel--over-content');
-    }
+    if (this.args.isOverContent) classes.push('__side-hover-panel--over-content');
+
     return classes.join(' ');
   }
 
@@ -52,15 +51,13 @@ export default class SideHoverPanel extends Component<SideHoverPanelArgs> {
   @action
   initialize(element: HTMLElement): void {
     this.hoverPanel = element.querySelector('.hover-panel') as HTMLElement;
-    this.hoverPanel.classList.add(this.side + '_side');
-    this.hoverPanel.classList.add(this.stickTo + '_align');
+    this.hoverPanel.classList.add(`${this.side}_side`);
+    this.hoverPanel.classList.add(`${this.stickTo}_align`);
 
-    if (this.shouldAnimate) {
-      this.hoverPanel.classList.add('animate');
-    }
+    if (this.shouldAnimate) this.hoverPanel.classList.add('animate');
 
     later(() => {
-      if (this.hoverPanel) this.hoverPanel.classList.add(this.side + '_transform');
+      if (this.hoverPanel) this.hoverPanel.classList.add(`${this.side}_transform`);
     }, 0);
 
     if (this.args.backdropAction) {
@@ -71,18 +68,14 @@ export default class SideHoverPanel extends Component<SideHoverPanelArgs> {
     this.hoverPanel.style.width = this.width;
     this.hoverPanel.style.height = this.height;
 
-    if (this.disableScrolling) {
-      document.querySelector('body')?.classList.add('disable-scrolling');
-    }
+    if (this.disableScrolling) document.querySelector('body')?.classList.add('disable-scrolling');
   }
 
   @action
   teardown(): void {
     this.hoverPanel?.remove();
     this.panelBackdrop?.classList.add('hidden');
-    if (this.disableScrolling) {
-      document.querySelector('body')?.classList.remove('disable-scrolling');
-    }
+    if (this.disableScrolling) document.querySelector('body')?.classList.remove('disable-scrolling');
   }
 
   @action

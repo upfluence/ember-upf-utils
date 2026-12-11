@@ -55,11 +55,8 @@ export default class extends Component<UtilsAddressFormArgs> {
     super(owner, args);
     if (args.addressKey) this.addressKey = args.addressKey;
     this.validatedAddressFieldsHandler();
-    if (this.args.focus === 'country') {
-      this.openCountrySelect();
-    } else {
-      this.focusAddressField();
-    }
+    if (this.args.focus === 'country') this.openCountrySelect();
+    else this.focusAddressField();
   }
 
   get useGoogleAutocomplete(): boolean {
@@ -84,9 +81,7 @@ export default class extends Component<UtilsAddressFormArgs> {
 
   @action
   applyCountry(country: CountryData): void {
-    if (get(this.args.address, 'countryCode') !== country.alpha2) {
-      set(this.args.address, 'state', '');
-    }
+    if (get(this.args.address, 'countryCode') !== country.alpha2) set(this.args.address, 'state', '');
 
     set(this.args.address, 'countryCode', country.alpha2);
     this.provincesForCountry = country.provinces ?? null;
@@ -139,9 +134,7 @@ export default class extends Component<UtilsAddressFormArgs> {
 
   @action
   validatePhoneFormat(): Feedback | undefined {
-    if (!this.args.usePhoneNumberInput) {
-      return this.validateField('phone', (value) => this.isPhoneFormatValid(value));
-    }
+    if (!this.args.usePhoneNumberInput) return this.validateField('phone', (value) => this.isPhoneFormatValid(value));
 
     if (isEmpty(this.phoneNumber) || this.validPhoneNumber) return;
 
@@ -173,9 +166,8 @@ export default class extends Component<UtilsAddressFormArgs> {
   @action
   onAddressSelected(address: AutocompletionAddress): void {
     set(this.args.address, `${this.addressKey}1`, address.address1);
-    if (address.address2) {
-      set(this.args.address, `${this.addressKey}2`, address.address2);
-    }
+    if (address.address2) set(this.args.address, `${this.addressKey}2`, address.address2);
+
     this.applyCountry(address.country);
     set(this.args.address, 'city', address.city);
     set(this.args.address, 'state', address.state);
@@ -236,13 +228,10 @@ export default class extends Component<UtilsAddressFormArgs> {
   private validatedAddressFieldsHandler(): void {
     this.validatedAddressFields.push(`${this.addressKey}1`);
 
-    if (!this.args.hidePhoneNumber) {
-      this.validatedAddressFields.push('phone');
-    }
+    if (!this.args.hidePhoneNumber) this.validatedAddressFields.push('phone');
 
-    if (!this.args.hideNameAttrs) {
+    if (!this.args.hideNameAttrs)
       this.validatedAddressFields = this.validatedAddressFields.concat(EXTRA_VALIDATED_ADDRESS_FIELDS);
-    }
   }
 
   private openCountrySelect(): void {
