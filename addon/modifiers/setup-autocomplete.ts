@@ -39,12 +39,14 @@ const AUTOCOMPLETE_OPTIONS: GoogleAutocompleteOptions = {
 };
 
 function cleanup(instance: SetupAutocompleteModifier): void {
-  if (instance.createdWrapper && instance.targetInput && instance.targetElement) {
-    const parent = instance.targetElement.parentNode;
-    if (parent && instance.targetElement.contains(instance.targetInput)) {
-      parent.insertBefore(instance.targetInput, instance.targetElement);
-      instance.targetElement?.remove();
-    }
+  if (
+    instance.createdWrapper &&
+    instance.targetInput &&
+    instance.targetElement?.parentNode &&
+    instance.targetElement.contains(instance.targetInput)
+  ) {
+    instance.targetElement.before(instance.targetInput);
+    instance.targetElement.remove();
   }
 
   instance.targetElement = null;
