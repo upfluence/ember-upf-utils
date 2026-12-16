@@ -70,7 +70,7 @@ export default class UtilitiesSocialMediaHandle extends Component<UtilitiesSocia
 
   @action
   checkEnterKey(event: KeyboardEvent): void {
-    if (!(event && event.key === 'Enter')) return;
+    if (event?.key !== 'Enter') return;
 
     this.reformatInput();
     this.notifyChanges();
