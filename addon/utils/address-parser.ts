@@ -64,7 +64,7 @@ export function parseAddressComponents(
     mapper[componentType]?.(component);
   });
 
-  if (result.address2 === '') delete result['address2'];
+  if (result.address2 === '') delete result.address2;
 
   return result;
 }

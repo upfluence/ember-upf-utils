@@ -39,12 +39,14 @@ const AUTOCOMPLETE_OPTIONS: GoogleAutocompleteOptions = {
 };
 
 function cleanup(instance: SetupAutocompleteModifier): void {
-  if (instance.createdWrapper && instance.targetInput && instance.targetElement) {
-    const parent = instance.targetElement.parentNode;
-    if (parent && instance.targetElement.contains(instance.targetInput)) {
-      parent.insertBefore(instance.targetInput, instance.targetElement);
-      instance.targetElement?.remove();
-    }
+  if (
+    instance.createdWrapper &&
+    instance.targetInput &&
+    instance.targetElement?.parentNode &&
+    instance.targetElement.contains(instance.targetInput)
+  ) {
+    instance.targetElement.before(instance.targetInput);
+    instance.targetElement.remove();
   }
 
   instance.targetElement = null;
@@ -85,16 +87,15 @@ export default class SetupAutocompleteModifier extends Modifier<SetupAutocomplet
     );
     this.callback = callback;
 
-    if (!this.targetElement) {
-      this.setupTargetElement(element, input);
-      this.setupAutoComplete();
-    }
+    if (this.targetElement) return;
+
+    this.setupTargetElement(element, input);
+    this.setupAutoComplete();
   }
 
   private setupTargetElement(element: HTMLElement, input: HTMLInputElement): void {
-    if (element === input) {
-      this.targetElement = this.createWrapperForInput(input);
-    } else {
+    if (element === input) this.targetElement = this.createWrapperForInput(input);
+    else {
       this.targetElement = element;
       this.targetElement.classList.add(AUTOCOMPLETE_CONTAINER_CLASS);
     }
@@ -104,14 +105,13 @@ export default class SetupAutocompleteModifier extends Modifier<SetupAutocomplet
     const parentNode = input.parentNode;
     assert('[modifier][setup-autocomplete] Input element must have a parent node', parentNode !== null);
 
-    if (parentNode instanceof HTMLElement && parentNode.classList.contains(AUTOCOMPLETE_CONTAINER_CLASS)) {
+    if (parentNode instanceof HTMLElement && parentNode.classList.contains(AUTOCOMPLETE_CONTAINER_CLASS))
       return parentNode;
-    }
 
     const wrapper = document.createElement('div');
     wrapper.classList.add(AUTOCOMPLETE_CONTAINER_CLASS);
 
-    parentNode.insertBefore(wrapper, input);
+    input.before(wrapper);
     wrapper.appendChild(input);
 
     this.createdWrapper = true;

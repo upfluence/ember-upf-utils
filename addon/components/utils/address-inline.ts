@@ -3,7 +3,7 @@ import Component from '@glimmer/component';
 
 import { type AutocompletionAddress } from '@upfluence/ember-upf-utils/modifiers/setup-autocomplete';
 
-interface UtilsAddressInlineArgs {
+interface UtilitiesAddressInlineArgs {
   value: ShippingAddress;
   useGoogleAutocomplete?: boolean;
   onChange(address: any): void;
@@ -20,7 +20,7 @@ export type ShippingAddress = {
   } | null;
 };
 
-export default class extends Component<UtilsAddressInlineArgs> {
+export default class extends Component<UtilitiesAddressInlineArgs> {
   get useGoogleAutocomplete(): boolean {
     return this.args.useGoogleAutocomplete ?? true;
   }

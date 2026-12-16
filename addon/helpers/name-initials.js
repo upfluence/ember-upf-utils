@@ -1,17 +1,17 @@
 import Helper from '@ember/component/helper';
 
 export function nameInitials(params) {
-  let [name] = params;
-  let text = name.trim().toLowerCase();
+  const [name] = params;
+  const text = name.trim().toLowerCase();
   return text
     .replace(/\s[^a-z]/gi, '')
     .split(' ')
-    .reduce((acc, word) => {
-      acc.push(word[0]);
-      return acc;
+    .reduce((accumulator, word) => {
+      accumulator.push(word[0]);
+      return accumulator;
     }, [])
     .slice(0, 2)
-    .join(String.fromCharCode(0x200a).toString());
+    .join(String.fromCharCode(0x20_0a).toString());
 }
 
 export default Helper.helper(nameInitials);

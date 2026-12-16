@@ -10,12 +10,10 @@ export default Service.extend({
 
   fetch() {
     return this.currentUser.fetch().then(
-      ({ user }) => {
-        return {
-          currency: user.currency || defaultData.currency,
-          rate: user.currency_rate || defaultData.rate
-        };
-      },
+      ({ user }) => ({
+        currency: user.currency || defaultData.currency,
+        rate: user.currency_rate || defaultData.rate
+      }),
       () => defaultData
     );
   }

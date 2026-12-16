@@ -43,12 +43,12 @@ export default class ExportsService extends Service {
       headers: this._baseHeaders,
       body: JSON.stringify({ source, destination })
     }).then((response) => {
-      if (!response.ok) {
+      if (!response.ok)
         return response.json().then((payload) => {
           this.communityThresholdManager.processException(payload);
           return Promise.reject(payload);
         });
-      }
+
       return response.json();
     });
   }
@@ -63,32 +63,20 @@ export default class ExportsService extends Service {
   ): Promise<any> {
     const payload: any = { destination: { to: exportingTo } };
 
-    if (isEmpty(influencerIds)) {
-      payload.source = { from: exportingFrom, filters: filters };
-    } else {
-      payload.source = { influencer_ids: influencerIds };
-    }
+    if (isEmpty(influencerIds)) payload.source = { from: exportingFrom, filters };
+    else payload.source = { influencer_ids: influencerIds };
 
-    if (maxSize) {
-      payload.source.max_size = maxSize;
-    }
+    if (maxSize) payload.source.max_size = maxSize;
 
-    if (tags) {
-      payload.destination.tags = tags;
-    }
+    if (tags) payload.destination.tags = tags;
 
     const headers = new Headers(this._baseHeaders);
     headers.append('Content-Type', 'application/json');
     return fetch(`${this._exportURL}/export`, {
       method: 'POST',
-      headers: headers,
+      headers,
       body: JSON.stringify(payload)
-    }).then((response) => {
-      if (!response.ok) {
-        return Promise.reject();
-      }
-      return response.json();
-    });
+    }).then((response) => (!response.ok ? Promise.reject() : response.json()));
   }
 
   getFileExportURL(
@@ -105,15 +93,15 @@ export default class ExportsService extends Service {
 
     const baseUrl = `${this._exportURL}/export/file`;
     const params = [
-      'from=' + from,
-      'influencer_ids=' + influencerIds.join(','),
-      'format=' + fileFormat,
-      'type=' + fileType,
+      `from=${from}`,
+      `influencer_ids=${influencerIds.join(',')}`,
+      `format=${fileFormat}`,
+      `type=${fileType}`,
       filterParams.toString(),
-      'access_token=' + encodeURIComponent(this.accessToken)
+      `access_token=${encodeURIComponent(this.accessToken)}`
     ];
 
-    return baseUrl + '?' + params.join('&');
+    return `${baseUrl}?${params.join('&')}`;
   }
 
   /*
@@ -127,26 +115,16 @@ export default class ExportsService extends Service {
     return fetch(`${this._exportURL}/export/file/limit`, {
       headers: this._baseHeaders,
       method: 'GET'
-    }).then((response) => {
-      if (!response.ok) {
-        return Promise.reject();
-      }
-      return response.json().then((data: { limit: number; spent: number }) => {
-        return callback(data);
-      });
-    });
+    }).then((response) =>
+      !response.ok ? Promise.reject() : response.json().then((data: { limit: number; spent: number }) => callback(data))
+    );
   }
 
   getAvailableExports(): Promise<any> {
     return fetch(`${this._exportURL}/discovery`, {
       headers: this._baseHeaders,
       method: 'GET'
-    }).then((response) => {
-      if (!response.ok) {
-        return Promise.reject();
-      }
-      return response.json();
-    });
+    }).then((response) => (!response.ok ? Promise.reject() : response.json()));
   }
 
   searchEntities(keyword: string, entityTypes: string[] = []): Promise<any> {
@@ -154,19 +132,12 @@ export default class ExportsService extends Service {
       s: keyword
     };
 
-    if (entityTypes.length > 0) {
-      params['entity_types'] = entityTypes.join(',');
-    }
+    if (entityTypes.length > 0) params.entity_types = entityTypes.join(',');
 
     return fetch(`${this._exportURL}/entities?${new URLSearchParams(Object.entries(params)).toString()}`, {
       method: 'GET',
       headers: this._baseHeaders
-    }).then((response) => {
-      if (!response.ok) {
-        return Promise.reject();
-      }
-      return response.json();
-    });
+    }).then((response) => (!response.ok ? Promise.reject() : response.json()));
   }
 
   createEntity(data: object, callback: (response: any) => void): Promise<any> {
@@ -175,17 +146,9 @@ export default class ExportsService extends Service {
     headers.append('Content-Type', 'application/json');
     return fetch(url, {
       method: 'POST',
-      headers: headers,
+      headers,
       body: JSON.stringify(data)
-    }).then((response) => {
-      if (!response.ok) {
-        return Promise.reject();
-      }
-
-      return response.json().then((entity) => {
-        return callback(entity);
-      });
-    });
+    }).then((response) => (!response.ok ? Promise.reject() : response.json().then((entity) => callback(entity))));
   }
 }
 

@@ -33,7 +33,7 @@ module('Unit | Service | activity-watcher', function (hooks) {
       {
         notification: {
           notification_type: 'email_received',
-          timestamp: 123458,
+          timestamp: 123_458,
           data: {
             influencer_name: 'bozito',
             influencer_avatar: 'https://avatar.com/is-a-bad-movie',
@@ -46,7 +46,7 @@ module('Unit | Service | activity-watcher', function (hooks) {
       {
         notification: {
           notification_type: 'email_received',
-          timestamp: 123458,
+          timestamp: 123_458,
           data: {
             influencer_name: 'bozito',
             influencer_avatar: 'https://avatar.com/is-a-bad-movie',
@@ -59,7 +59,7 @@ module('Unit | Service | activity-watcher', function (hooks) {
       {
         notification: {
           notification_type: 'direct_message_received',
-          timestamp: 123458,
+          timestamp: 123_458,
           data: {
             influencer_name: 'bozito',
             influencer_avatar: 'https://avatar.com/is-a-bad-movie',
@@ -73,7 +73,7 @@ module('Unit | Service | activity-watcher', function (hooks) {
       {
         notification: {
           notification_type: 'publishr_application_received',
-          timestamp: 123458,
+          timestamp: 123_458,
           data: {
             influencer_name: 'bozito',
             influencer_avatar: 'https://avatar.com/is-a-bad-movie',
@@ -88,7 +88,7 @@ module('Unit | Service | activity-watcher', function (hooks) {
       {
         notification: {
           notification_type: 'publishr_draft_created',
-          timestamp: 123458,
+          timestamp: 123_458,
           data: {
             influencer_name: 'bozito',
             influencer_avatar: 'https://avatar.com/is-a-bad-movie',
@@ -103,7 +103,7 @@ module('Unit | Service | activity-watcher', function (hooks) {
       {
         notification: {
           notification_type: 'list_recommendation',
-          timestamp: 123458,
+          timestamp: 123_458,
           data: {
             count: 20,
             list_name: 'bozolist',
@@ -117,7 +117,7 @@ module('Unit | Service | activity-watcher', function (hooks) {
       {
         notification: {
           notification_type: 'thread_failure_summary',
-          timestamp: 123458,
+          timestamp: 123_458,
           data: {
             mailing_url: 'https://entity.url.com'
           }
@@ -129,7 +129,7 @@ module('Unit | Service | activity-watcher', function (hooks) {
       {
         notification: {
           notification_type: 'credential_disconnected',
-          timestamp: 123458,
+          timestamp: 123_458,
           data: {
             integration_name: 'woop',
             integration_url: 'https://inte-gration.com'
@@ -142,7 +142,7 @@ module('Unit | Service | activity-watcher', function (hooks) {
     ];
 
     eventTypesTestCases.forEach((testCase: any) => {
-      test('it dispatches events for ' + testCase.notification.notification_type, function (assert) {
+      test(`it dispatches events for ${testCase.notification.notification_type}`, function (assert) {
         assert.expect(2);
 
         this.eventService.dispatch({

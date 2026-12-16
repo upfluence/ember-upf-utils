@@ -10,7 +10,7 @@ const SELECTABLE_ITEMS = [{ label: 'Account A' }, { label: 'Account B' }, { labe
 
 function setAlert(
   self: TestContext,
-  link: { label: string; href?: string; target?: string; onClick?: (e: PointerEvent) => unknown }
+  link: { label: string; href?: string; target?: string; onClick?: (event: PointerEvent) => unknown }
 ): void {
   self.set('alert', {
     skin: 'error',

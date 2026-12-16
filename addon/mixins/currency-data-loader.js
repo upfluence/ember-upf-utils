@@ -6,11 +6,9 @@ import { formatPrice } from '@upfluence/ember-upf-utils/helpers/format-price';
 
 export function price(dependentKey, options = {}) {
   return computed(dependentKey, 'currencyData.{currency,rate}', function () {
-    if (this.currencyData === null) {
-      throw "'price' computed must be used with the CurrencyDataLoaderMixin";
-    }
+    if (this.currencyData === null) throw "'price' computed must be used with the CurrencyDataLoaderMixin";
 
-    let base = {
+    const base = {
       rate: get(this, 'currencyData.rate'),
       currency: get(this, 'currencyData.currency')
     };

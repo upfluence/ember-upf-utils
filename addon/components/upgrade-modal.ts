@@ -2,10 +2,10 @@ import { getOwner } from '@ember/application';
 import { action } from '@ember/object';
 import type RouterService from '@ember/routing/router-service';
 import { service } from '@ember/service';
-import type AssetMapService from '@upfluence/oss-components/services/asset-map';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
+import type AssetMapService from '@upfluence/oss-components/services/asset-map';
 import { IntlService } from 'ember-intl';
 
 interface UpgradeModalArgs {
@@ -33,9 +33,7 @@ export default class UpgradeModal extends Component<UpgradeModalArgs> {
   get description(): ReturnType<IntlService['t']> {
     let intlKey = 'default';
 
-    if (['monitor', 'bulk_emailing'].includes(this.args.to ?? '')) {
-      intlKey = this.args.to!;
-    }
+    if (['monitor', 'bulk_emailing'].includes(this.args.to ?? '')) intlKey = this.args.to!;
 
     return this.intl.t(`upgrade_modal.details.${intlKey}`, { htmlSafe: true });
   }
@@ -54,10 +52,7 @@ export default class UpgradeModal extends Component<UpgradeModalArgs> {
   clickedCTA(): void {
     const csChat = getOwner(this)!.lookup('service:cs-chat') as { openTicket(): void } | undefined;
 
-    if (this.canSelfUpgrade) {
-      this.router.transitionTo('settings.accounts.billing');
-    } else if (csChat) {
-      csChat.openTicket();
-    }
+    if (this.canSelfUpgrade) this.router.transitionTo('settings.accounts.billing');
+    else if (csChat) csChat.openTicket();
   }
 }

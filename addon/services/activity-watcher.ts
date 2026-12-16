@@ -48,7 +48,7 @@ function renderNotificationMessageWithAvatar(
     title,
     message: message as string,
     type: 'info',
-    avatarUrl: avatarUrl
+    avatarUrl
   };
 }
 
@@ -57,8 +57,8 @@ type NotificationRendererMap = {
 };
 
 const renderersByNotificationType: NotificationRendererMap = {
-  email_received: (data: any, intl: IntlService) => {
-    return renderNotificationMessageWithAvatar(
+  email_received: (data: any, intl: IntlService) =>
+    renderNotificationMessageWithAvatar(
       intl.t('notifications.email_received.description', {
         influencer_name: data.influencer_name,
         entity_url: data.entity_url,
@@ -66,10 +66,9 @@ const renderersByNotificationType: NotificationRendererMap = {
       }),
       intl.t('notifications.email_received.title'),
       data.influencer_avatar
-    );
-  },
-  direct_message_received: (data: any, intl: IntlService) => {
-    return renderNotificationMessageWithAvatar(
+    ),
+  direct_message_received: (data: any, intl: IntlService) =>
+    renderNotificationMessageWithAvatar(
       intl.t('notifications.direct_message_received.description', {
         influencer_name: data.influencer_name,
         entity_url: data.entity_url,
@@ -77,10 +76,9 @@ const renderersByNotificationType: NotificationRendererMap = {
       }),
       intl.t('notifications.direct_message_received.title'),
       data.influencer_avatar
-    );
-  },
-  publishr_application_received: (data: any, intl: IntlService) => {
-    return renderNotificationMessageWithAvatar(
+    ),
+  publishr_application_received: (data: any, intl: IntlService) =>
+    renderNotificationMessageWithAvatar(
       intl.t('notifications.publishr_application_received.description', {
         influencer_name: data.influencer_name,
         campaign_name: data.campaign_name,
@@ -89,10 +87,9 @@ const renderersByNotificationType: NotificationRendererMap = {
       }),
       intl.t('notifications.publishr_application_received.title'),
       data.influencer_avatar
-    );
-  },
-  publishr_draft_created: (data: any, intl: IntlService) => {
-    return renderNotificationMessageWithAvatar(
+    ),
+  publishr_draft_created: (data: any, intl: IntlService) =>
+    renderNotificationMessageWithAvatar(
       intl.t('notifications.publishr_draft_created.description', {
         influencer_name: data.influencer_name,
         campaign_name: data.campaign_name,
@@ -101,10 +98,9 @@ const renderersByNotificationType: NotificationRendererMap = {
       }),
       intl.t('notifications.publishr_draft_created.title'),
       data.influencer_avatar
-    );
-  },
-  list_recommendation: (data: any, intl: IntlService) => {
-    return renderNotificationMessage(
+    ),
+  list_recommendation: (data: any, intl: IntlService) =>
+    renderNotificationMessage(
       intl.t('notifications.list_recommendation.description', {
         count: data.count,
         list_name: data.list_name,
@@ -112,27 +108,24 @@ const renderersByNotificationType: NotificationRendererMap = {
         htmlSafe: true
       }),
       intl.t('notifications.list_recommendation.title')
-    );
-  },
-  thread_failure_summary: (data: any, intl: IntlService) => {
-    return renderNotificationErrorMessage(
+    ),
+  thread_failure_summary: (data: any, intl: IntlService) =>
+    renderNotificationErrorMessage(
       intl.t('notifications.thread_failure_summary.description', {
         mailing_url: data.mailing_url,
         htmlSafe: true
       }),
       intl.t('notifications.thread_failure_summary.title')
-    );
-  },
-  credential_disconnected: (data: any, intl: IntlService) => {
-    return renderNotificationErrorMessage(
+    ),
+  credential_disconnected: (data: any, intl: IntlService) =>
+    renderNotificationErrorMessage(
       intl.t('notifications.credential_disconnected.description', {
         integration_name: data.integration_name,
         integration_url: data.integration_url,
         htmlSafe: true
       }),
       intl.t('notifications.credential_disconnected.title')
-    );
-  }
+    )
 };
 
 export default class ActivityWatcher extends Service {
@@ -143,57 +136,44 @@ export default class ActivityWatcher extends Service {
   declare private _observer: Observable<ResourceEvent> | null;
 
   watch(): void {
-    if (this._observer) {
-      return;
-    }
+    if (this._observer) return;
 
     this._observer = this.eventsService.watch(prefixPath('/notification'));
-    this._observer.subscribe((evt: NotificationEvent) => {
-      this.processEvent(evt);
+    this._observer.subscribe((notificationEvent: NotificationEvent) => {
+      this.processEvent(notificationEvent);
     });
   }
 
   unwatch(): void {
-    if (!this._observer) {
-      return;
-    }
+    if (!this._observer) return;
 
     this._observer.unsubscribe();
     this._observer = null;
   }
 
-  private processEvent(evt: NotificationEvent): void {
-    if (evt.payload.read) return;
+  private processEvent(notificationEvent: NotificationEvent): void {
+    if (notificationEvent.payload.read) return;
 
-    const notif = this.buildNotification(evt);
+    const notif = this.buildNotification(notificationEvent);
 
-    if (!notif) {
-      return;
-    }
+    if (!notif) return;
 
-    let toastOpts: ToastOptions | undefined = {};
-    if (notif.avatarUrl) {
-      toastOpts = { badge: { image: notif.avatarUrl } };
-    }
+    const toastOptions: ToastOptions = notif.avatarUrl ? { badge: { image: notif.avatarUrl } } : {};
 
     switch (notif.type) {
       case 'info':
-        this.toast.info(notif.message, notif.title, toastOpts);
+        this.toast.info(notif.message, notif.title, toastOptions);
         break;
       case 'error':
-        this.toast.error(notif.message, notif.title, toastOpts);
+        this.toast.error(notif.message, notif.title, toastOptions);
         break;
     }
   }
 
-  private buildNotification(evt: NotificationEvent): RenderedNotification | null {
-    const renderer = renderersByNotificationType[evt.payload.notification_type];
+  private buildNotification(notificationEvent: NotificationEvent): RenderedNotification | null {
+    const renderer = renderersByNotificationType[notificationEvent.payload.notification_type];
 
-    if (!renderer) {
-      return null;
-    }
-
-    return renderer(evt.payload.data, this.intl || {});
+    return renderer ? renderer(notificationEvent.payload.data, this.intl || {}) : null;
   }
 }
 

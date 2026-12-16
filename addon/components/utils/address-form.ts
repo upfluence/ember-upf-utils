@@ -23,7 +23,7 @@ import type { AddressKey, FocusableInput, ProvinceData } from './address-form-ut
 export { ADDRESS_FORM_FIELD_CONTROL_NAMES, ADDRESS_FORM_FIELD_ORDER } from './address-form-utils';
 export type { AddressFormField } from './address-form-utils';
 
-interface UtilsAddressFormArgs {
+interface UtilitiesAddressFormArgs {
   address: any;
   usePhoneNumberInput?: boolean;
   hideNameAttrs?: boolean;
@@ -36,7 +36,7 @@ interface UtilsAddressFormArgs {
   onChange?(address: any, isValid: boolean): void;
 }
 
-export default class extends Component<UtilsAddressFormArgs> {
+export default class extends Component<UtilitiesAddressFormArgs> {
   @service declare intl: IntlService;
 
   @tracked formInstance?: FormInstance;
@@ -51,15 +51,12 @@ export default class extends Component<UtilsAddressFormArgs> {
   addressKey: AddressKey = 'address';
   validatedAddressFields = [...BASE_VALIDATED_ADDRESS_FIELDS];
 
-  constructor(owner: unknown, args: UtilsAddressFormArgs) {
+  constructor(owner: unknown, args: UtilitiesAddressFormArgs) {
     super(owner, args);
     if (args.addressKey) this.addressKey = args.addressKey;
     this.validatedAddressFieldsHandler();
-    if (this.args.focus === 'country') {
-      this.openCountrySelect();
-    } else {
-      this.focusAddressField();
-    }
+    if (this.args.focus === 'country') this.openCountrySelect();
+    else this.focusAddressField();
   }
 
   get useGoogleAutocomplete(): boolean {
@@ -84,9 +81,7 @@ export default class extends Component<UtilsAddressFormArgs> {
 
   @action
   applyCountry(country: CountryData): void {
-    if (get(this.args.address, 'countryCode') !== country.alpha2) {
-      set(this.args.address, 'state', '');
-    }
+    if (get(this.args.address, 'countryCode') !== country.alpha2) set(this.args.address, 'state', '');
 
     set(this.args.address, 'countryCode', country.alpha2);
     this.provincesForCountry = country.provinces ?? null;
@@ -139,9 +134,7 @@ export default class extends Component<UtilsAddressFormArgs> {
 
   @action
   validatePhoneFormat(): Feedback | undefined {
-    if (!this.args.usePhoneNumberInput) {
-      return this.validateField('phone', (value) => this.isPhoneFormatValid(value));
-    }
+    if (!this.args.usePhoneNumberInput) return this.validateField('phone', (value) => this.isPhoneFormatValid(value));
 
     if (isEmpty(this.phoneNumber) || this.validPhoneNumber) return;
 
@@ -151,9 +144,7 @@ export default class extends Component<UtilsAddressFormArgs> {
   @action
   validatePhoneSubmit(): Feedback | undefined {
     const presenceFeedback = this.validateFieldPresence('phone');
-    if (presenceFeedback) return presenceFeedback;
-
-    return this.validatePhoneFormat();
+    return presenceFeedback ? presenceFeedback : this.validatePhoneFormat();
   }
 
   @action
@@ -173,9 +164,8 @@ export default class extends Component<UtilsAddressFormArgs> {
   @action
   onAddressSelected(address: AutocompletionAddress): void {
     set(this.args.address, `${this.addressKey}1`, address.address1);
-    if (address.address2) {
-      set(this.args.address, `${this.addressKey}2`, address.address2);
-    }
+    if (address.address2) set(this.args.address, `${this.addressKey}2`, address.address2);
+
     this.applyCountry(address.country);
     set(this.args.address, 'city', address.city);
     set(this.args.address, 'state', address.state);
@@ -187,19 +177,19 @@ export default class extends Component<UtilsAddressFormArgs> {
   private checkAddressValidity(): boolean {
     if (!isEmpty(this.provincesForCountry) && isEmpty(get(this.args.address, 'state'))) return false;
 
-    return !this.validatedAddressFields.some((addressAttr: string) => {
-      const fieldValue: string = get(this.args.address, addressAttr) || '';
+    return !this.validatedAddressFields.some((addressAttribute: string) => {
+      const fieldValue: string = get(this.args.address, addressAttribute) || '';
       const invalidPhone =
-        addressAttr === 'phone' &&
+        addressAttribute === 'phone' &&
         (this.args.usePhoneNumberInput
           ? !isEmpty(this.phoneNumber) && !this.validPhoneNumber
           : !this.isPhoneFormatValid(fieldValue));
-      const shortAddress = addressAttr === `${this.addressKey}1` && fieldValue.length < 3;
-      const invalidCountryCode = addressAttr === 'countryCode' && fieldValue.length > 2;
-      const invalidZipcode = addressAttr === 'zipcode' && fieldValue.length > 255;
+      const shortAddress = addressAttribute === `${this.addressKey}1` && fieldValue.length < 3;
+      const invalidCountryCode = addressAttribute === 'countryCode' && fieldValue.length > 2;
+      const invalidZipcode = addressAttribute === 'zipcode' && fieldValue.length > 255;
 
       return (
-        this.isFieldValueEmpty(addressAttr) || shortAddress || invalidCountryCode || invalidZipcode || invalidPhone
+        this.isFieldValueEmpty(addressAttribute) || shortAddress || invalidCountryCode || invalidZipcode || invalidPhone
       );
     });
   }
@@ -236,13 +226,10 @@ export default class extends Component<UtilsAddressFormArgs> {
   private validatedAddressFieldsHandler(): void {
     this.validatedAddressFields.push(`${this.addressKey}1`);
 
-    if (!this.args.hidePhoneNumber) {
-      this.validatedAddressFields.push('phone');
-    }
+    if (!this.args.hidePhoneNumber) this.validatedAddressFields.push('phone');
 
-    if (!this.args.hideNameAttrs) {
+    if (!this.args.hideNameAttrs)
       this.validatedAddressFields = this.validatedAddressFields.concat(EXTRA_VALIDATED_ADDRESS_FIELDS);
-    }
   }
 
   private openCountrySelect(): void {

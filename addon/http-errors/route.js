@@ -15,9 +15,7 @@ export default class HttpErrorsRoute extends Route {
     controller.hintContext = this.hintContext ?? 'default';
 
     // eslint-disable-next-line no-prototype-builtins
-    if (error && error.hasOwnProperty('path')) {
-      this.errorValue = NOT_FOUND;
-    }
+    if (error && error.hasOwnProperty('path')) this.errorValue = NOT_FOUND;
 
     if (error?.errors && error?.errors[0].status === 402) {
       this.errorValue = LIMIT_EXCEEDED;
@@ -36,16 +34,10 @@ export default class HttpErrorsRoute extends Route {
       return;
     }
 
-    if (error && error.code) {
-      this.errorValue = error.code;
-    }
+    if (error && error.code) this.errorValue = error.code;
 
-    if (this.errorValue === NOT_FOUND) {
-      controller.httpError = '404';
-    } else if (this.errorValue === SERVER_ERROR) {
-      controller.httpError = '500';
-    } else {
-      controller.httpError = 'default';
-    }
+    if (this.errorValue === NOT_FOUND) controller.httpError = '404';
+    else if (this.errorValue === SERVER_ERROR) controller.httpError = '500';
+    else controller.httpError = 'default';
   }
 }

@@ -124,9 +124,7 @@ module('Integration | Modifier | setup-autocomplete', function (hooks) {
       const input = find('input[type="text"]');
 
       const wrapper = input?.parentElement;
-      if (wrapper?.classList.contains('autocomplete-input-container')) {
-        wrapper.remove();
-      }
+      if (wrapper?.classList.contains('autocomplete-input-container')) wrapper.remove();
 
       await render(hbs`<div></div>`);
       assert.ok(true, 'cleanup handled gracefully without errors');

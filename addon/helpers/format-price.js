@@ -14,21 +14,16 @@ const defaultOptions = {
 
 export function formatPrice(params, namedArgs = {}) {
   let price = params[0];
-  let options = { ...defaultOptions, ...namedArgs };
+  const options = { ...defaultOptions, ...namedArgs };
 
   price = price * options.rate;
 
-  if (options.roundPrecision > 0) {
-    price = price.toFixed(options.roundPrecision);
-  } else if (options.roundPrecision === 0) {
-    price = Math.ceil(price);
-  }
+  if (options.roundPrecision > 0) price = price.toFixed(options.roundPrecision);
+  else if (options.roundPrecision === 0) price = Math.ceil(price);
 
-  if (options.useFormatter) {
-    return `${symbolMap[options.currency] || '$'}${formatNumber([price])}`;
-  }
-
-  return formatMoneyHelper([price, options.currency]);
+  return options.useFormatter
+    ? `${symbolMap[options.currency] || '$'}${formatNumber([price])}`
+    : formatMoneyHelper([price, options.currency]);
 }
 
 export default Helper.helper(formatPrice);

@@ -66,14 +66,14 @@ module('Integration | Component | upgrade-modal', function (hooks) {
         test(`it displays the correct description for "${key}"`, async function (assert) {
           await render(hbs`<UpgradeModal @hidden={{this.hidden}} @to={{this.to}} @closeAction={{this.closeStub}} />`);
 
-          const tmp = document.createElement('DIV');
-          tmp.innerHTML = this.intl.t(`upgrade_modal.details.${key}`, {
+          const temporary = document.createElement('DIV');
+          temporary.innerHTML = this.intl.t(`upgrade_modal.details.${key}`, {
             htmlSafe: true
           });
           assert
             .dom('.oss-modal-dialog .upf-banner .font-color-gray-500')
-            .hasText(tmp.textContent || tmp.innerText || '');
-          tmp.remove();
+            .hasText(temporary.textContent || temporary.innerText || '');
+          temporary.remove();
         });
       });
     });

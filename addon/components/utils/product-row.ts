@@ -34,7 +34,7 @@ const BUTTON_SQUARE: { [index: string]: boolean } = {
 
 const COMPONENT_EVENT = ['onView', 'onEdit', 'onRemove', 'onSelect'];
 
-interface UtilsProductRowArgs {
+interface UtilitiesProductRowArgs {
   product: any;
   selected?: boolean;
   plain?: boolean;
@@ -47,11 +47,11 @@ interface UtilsProductRowArgs {
 
 export const DEFAULT_IMAGE_URL: string = '/assets/@upfluence/ember-upf-utils/images/upfluence-white-logo.svg';
 
-export default class extends Component<UtilsProductRowArgs> {
+export default class extends Component<UtilitiesProductRowArgs> {
   @service declare intl: any;
   @tracked loadingImageError: boolean = false;
 
-  constructor(owner: any, args: UtilsProductRowArgs) {
+  constructor(owner: any, args: UtilitiesProductRowArgs) {
     super(owner, args);
     assert('[Utils::ProducRow] The @product need to be provided', args.product);
     BUTTON_LABEL.onSelect = this.intl.t('upf_utils.product_row.button.select_label');
@@ -66,11 +66,10 @@ export default class extends Component<UtilsProductRowArgs> {
   }
 
   get productOptionLabel(): string {
-    if (this.args.selectedOption) {
+    if (this.args.selectedOption)
       return this.intl.t('upf_utils.product_row.option_selected', {
         optionName: this.args.selectedOption.name
       });
-    }
 
     return this.args.product.productOptions.filter((po: any) => po.available).length > 1
       ? this.intl.t('upf_utils.product_row.product_options', {
@@ -81,12 +80,16 @@ export default class extends Component<UtilsProductRowArgs> {
 
   get buttonParams(): ButtonArgs[] {
     const displayedButtons: ButtonArgs[] = [];
-    COMPONENT_EVENT.forEach((methodArg: string) => {
-      if (typeof this.args[methodArg as keyof UtilsProductRowArgs] === 'function') {
+    COMPONENT_EVENT.forEach((methodArgument: string) => {
+      if (typeof this.args[methodArgument as keyof UtilitiesProductRowArgs] === 'function')
         displayedButtons.push(
-          this.createButtonArg(BUTTON_LABEL[methodArg], BUTTON_ICON[methodArg], BUTTON_SQUARE[methodArg], methodArg)
+          this.createButtonArg(
+            BUTTON_LABEL[methodArgument],
+            BUTTON_ICON[methodArgument],
+            BUTTON_SQUARE[methodArgument],
+            methodArgument
+          )
         );
-      }
     });
 
     return displayedButtons;
@@ -94,17 +97,17 @@ export default class extends Component<UtilsProductRowArgs> {
 
   createButtonArg(label: string, icon: string, square: boolean, callback: string): ButtonArgs {
     return {
-      label: label,
-      icon: icon,
+      label,
+      icon,
       square,
-      function: this.args[callback as keyof UtilsProductRowArgs]
+      function: this.args[callback as keyof UtilitiesProductRowArgs]
     };
   }
 
   @action
   imageLoadError(event: Event): void {
-    if ((<HTMLImageElement>event.target).src.includes(DEFAULT_IMAGE_URL)) return;
-    (<HTMLImageElement>event.target).src = DEFAULT_IMAGE_URL;
+    if ((event.target as HTMLImageElement).src.includes(DEFAULT_IMAGE_URL)) return;
+    (event.target as HTMLImageElement).src = DEFAULT_IMAGE_URL;
     this.loadingImageError = true;
   }
 }

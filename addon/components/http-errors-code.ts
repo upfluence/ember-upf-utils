@@ -27,7 +27,7 @@ export default class extends Component<HTTPErrorsCodeArgs> {
   }
 
   get errorHints(): { icon: string; label: string }[] {
-    if (this.args.httpError === '404') {
+    if (this.args.httpError === '404')
       return [
         {
           icon: 'fa-unlink',
@@ -42,7 +42,6 @@ export default class extends Component<HTTPErrorsCodeArgs> {
             ]
           : [])
       ];
-    }
 
     return [
       {

@@ -8,7 +8,7 @@ export default Helper.extend({
   session: service(),
 
   compute(params) {
-    let [url, extra = {}] = params;
+    const [url, extra = {}] = params;
 
     extra.access_token = this.get('session.data.authenticated.access_token');
 

@@ -31,11 +31,9 @@ export default class UEditFileUploader extends Component<UEditFileUploaderSignat
 
   @action
   addFile(): void {
-    if (this.directURL) {
-      this.args.insertFile(this.directURL);
-    } else if (this.fileURL) {
-      this.args.insertFile(this.fileURL);
-    }
+    if (this.directURL) this.args.insertFile(this.directURL);
+    else if (this.fileURL) this.args.insertFile(this.fileURL);
+
     this.directURL = this.fileURL = null;
   }
 }
