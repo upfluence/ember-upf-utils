@@ -88,8 +88,8 @@ importers:
         specifier: 5.1.4
         version: 5.1.4(@babel/core@7.26.0)(@ember/test-helpers@5.7.0(@babel/core@7.26.0))(@glimmer/component@1.1.2(@babel/core@7.26.0))(@glimmer/tracking@1.1.2)(ember-intl@6.5.6(@ember/test-helpers@5.7.0(@babel/core@7.26.0))(typescript@5.9.3)(webpack@5.97.1))(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5))(ember-template-lint@3.16.0)(qunit-dom@3.6.0)(qunit@2.23.1)(sinon@22.1.0)
       '@upfluence/w-conf':
-        specifier: ^0.5.0
-        version: 0.5.0(@trivago/prettier-plugin-sort-imports@6.0.2(prettier@3.8.3))(@typescript-eslint/parser@8.70.1(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)
+        specifier: ^0.5.1
+        version: 0.5.1(@trivago/prettier-plugin-sort-imports@6.0.2(prettier@3.8.3))(@typescript-eslint/parser@8.70.1(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)
       broccoli-asset-rev:
         specifier: ^3.0.0
         version: 3.0.0
@@ -1762,8 +1762,8 @@ packages:
       sinon:
         optional: true
 
-  '@upfluence/w-conf@0.5.0':
-    resolution: {integrity: sha512-VIcWd/7MH7/wIhaTroyD4zMNnwUsa1RE+eeob0jSIqKCUlQm8rCySE7l9QPv4CInIkdWDoQGyzJX5sxQRGH2jQ==, tarball: https://npm.pkg.github.com/download/@upfluence/w-conf/0.5.0/80e61c589276385d329e75923603d6c3bfa15a69}
+  '@upfluence/w-conf@0.5.1':
+    resolution: {integrity: sha512-/Y8wYVrsUEUwPMfcL9X2rBUXPhboOn++LlLmdEtYGwy5xmprjmK2dPBW/XsxtLY5pnRRkSxlNXgnhmgiH+barg==, tarball: https://npm.pkg.github.com/download/@upfluence/w-conf/0.5.1/27554b15bd0c239fd82add6e40ce71dc239fb263}
     engines: {node: '>=22.13.0'}
     peerDependencies:
       '@trivago/prettier-plugin-sort-imports': ^5.2.2
@@ -3886,10 +3886,6 @@ packages:
 
   globals@15.15.0:
     resolution: {integrity: sha512-7ACyT3wmyp3I61S4fG682L0VA2RGD9otkqGJIwNUMF1SWUombIIk+af1unuDYgMm082aHYwD+mzJvv9Iu8dsgg==}
-    engines: {node: '>=18'}
-
-  globals@17.12.0:
-    resolution: {integrity: sha512-cezEd/DTyyht9cvSSURyygXPfy04GtWO/5e6ZPvH7fCtjKz9PYOmuawphw1Ctd1f6C+5JypXfGD7ahNMXvevBA==}
     engines: {node: '>=18'}
 
   globals@17.15.0:
@@ -8279,7 +8275,7 @@ snapshots:
 
   '@typescript-eslint/eslint-plugin@8.70.1(@typescript-eslint/parser@8.70.1(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(typescript@5.9.3)':
     dependencies:
-      '@eslint-community/regexpp': 4.12.2
+      '@eslint-community/regexpp': 4.12.4
       '@typescript-eslint/parser': 8.70.1(eslint@10.8.0)(typescript@5.9.3)
       '@typescript-eslint/scope-manager': 8.70.1
       '@typescript-eslint/type-utils': 8.70.1(eslint@10.8.0)(typescript@5.9.3)
@@ -8345,7 +8341,7 @@ snapshots:
       '@typescript-eslint/visitor-keys': 8.70.1
       debug: 4.4.3
       minimatch: 10.2.6
-      semver: 7.8.5
+      semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@5.9.3)
       typescript: 5.9.3
@@ -8424,7 +8420,7 @@ snapshots:
       - '@glint/template'
       - supports-color
 
-  '@upfluence/w-conf@0.5.0(@trivago/prettier-plugin-sort-imports@6.0.2(prettier@3.8.3))(@typescript-eslint/parser@8.70.1(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)':
+  '@upfluence/w-conf@0.5.1(@trivago/prettier-plugin-sort-imports@6.0.2(prettier@3.8.3))(@typescript-eslint/parser@8.70.1(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.8.0)
       '@trivago/prettier-plugin-sort-imports': 6.0.2(prettier@3.8.3)
@@ -8435,7 +8431,7 @@ snapshots:
       eslint-plugin-qunit: 8.2.6(eslint@10.8.0)
       eslint-plugin-sonarjs: 4.2.3(eslint@10.8.0)
       eslint-plugin-unicorn: 79.0.0(eslint@10.8.0)(typescript@5.9.3)
-      globals: 17.12.0
+      globals: 17.15.0
       prettier: 3.8.3
       typescript-eslint: 8.70.1(eslint@10.8.0)(typescript@5.9.3)
     transitivePeerDependencies:
@@ -9771,7 +9767,7 @@ snapshots:
       '@one-ini/wasm': 0.2.1
       commander: 14.0.3
       minimatch: 10.2.6
-      semver: 7.8.5
+      semver: 7.8.6
 
   ee-first@1.1.1: {}
 
@@ -10640,7 +10636,7 @@ snapshots:
   eslint-compat-utils@0.5.1(eslint@10.8.0):
     dependencies:
       eslint: 10.8.0
-      semver: 7.8.5
+      semver: 7.8.6
 
   eslint-config-prettier@10.1.8(eslint@10.8.0):
     dependencies:
@@ -10675,7 +10671,7 @@ snapshots:
   eslint-plugin-es-x@7.8.0(eslint@10.8.0):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.8.0)
-      '@eslint-community/regexpp': 4.12.2
+      '@eslint-community/regexpp': 4.12.4
       eslint: 10.8.0
       eslint-compat-utils: 0.5.1(eslint@10.8.0)
 
@@ -10689,7 +10685,7 @@ snapshots:
       globals: 15.15.0
       globrex: 0.1.2
       ignore: 5.3.2
-      semver: 7.8.5
+      semver: 7.8.6
     optionalDependencies:
       typescript: 5.9.3
 
@@ -10730,7 +10726,7 @@ snapshots:
       entities: 8.1.0
       eslint: 10.8.0
       find-up-simple: 1.0.1
-      globals: 17.12.0
+      globals: 17.15.0
       identifier-regex: 1.1.0
       indent-string: 5.0.0
       is-builtin-module: 5.0.0
@@ -10740,7 +10736,7 @@ snapshots:
       quote-js-string: 0.1.0
       regjsparser: 0.13.3
       reserved-identifiers: 1.2.0
-      semver: 7.8.5
+      semver: 7.8.6
       strip-indent: 4.1.1
       yaml: 2.9.1
     optionalDependencies:
@@ -11429,8 +11425,6 @@ snapshots:
   globals@11.12.0: {}
 
   globals@15.15.0: {}
-
-  globals@17.12.0: {}
 
   globals@17.15.0: {}
 

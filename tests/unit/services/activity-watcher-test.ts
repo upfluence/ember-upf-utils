@@ -163,7 +163,6 @@ module('Unit | Service | activity-watcher', function (hooks) {
           assert.strictEqual(this.toastErrorStub.firstCall.args[1], testCase.wantErrorTitle);
         }
 
-        // eslint-disable-next-line unicorn/prefer-early-return -- qunit/no-early-return forbids early return in tests
         if (testCase.wantInfoTitle || testCase.wantInfoMessage) {
           assert.strictEqual(
             this.toastInfoStub.firstCall.args[0].toString(),
