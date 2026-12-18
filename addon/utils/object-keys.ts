@@ -1,5 +1,5 @@
-type ObjectOfType<Value = any, Key extends string | number | symbol = string> = Record<Key, Value>;
+type ObjectKey<Object_> = Extract<keyof Object_, string> | `${Extract<keyof Object_, number>}`;
 
-export function objectKeys<Object_ extends ObjectOfType<unknown>>(object: Object_): (keyof Object_)[] {
-  return Object.keys(object) as (keyof Object_)[];
+export function objectKeys<Object_ extends object>(object: Object_): ObjectKey<Object_>[] {
+  return Object.keys(object) as ObjectKey<Object_>[];
 }

@@ -17,4 +17,20 @@ module('Unit | Utility | object-keys', function (hooks) {
   test('returns keys for an object with nested objects', function (assert) {
     assert.deepEqual(objectKeys({ a: 1, b: { c: 2 } }), ['a', 'b']);
   });
+
+  test('types keys as strings and accepts interface-shaped objects', function (assert) {
+    interface User {
+      name: string;
+    }
+
+    const user: User = { name: 'Ada' };
+    const userKeys: 'name'[] = objectKeys(user);
+
+    const symbolKey = Symbol('symbol');
+    const object = { label: 'value', 42: true, [symbolKey]: 'ignored' };
+    const objectKeysWithNumericKey: ('label' | '42')[] = objectKeys(object);
+
+    assert.deepEqual(userKeys, ['name']);
+    assert.deepEqual(objectKeysWithNumericKey, ['42', 'label']);
+  });
 });
