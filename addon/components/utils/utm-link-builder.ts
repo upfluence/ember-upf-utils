@@ -51,11 +51,11 @@ export default class UtilitiesUtmLinkBuilder extends Component<UtilitiesUtmLinkB
   }
 
   get title(): string {
-    return this.args.title ?? this.intl.t('utms.title');
+    return this.args.title ?? this.intl.t('upf_utils.utms.title');
   }
 
   get subtitle(): string {
-    return this.args.subtitle ?? this.intl.t('utms.description');
+    return this.args.subtitle ?? this.intl.t('upf_utils.utms.description');
   }
 
   get displayPreview(): boolean {
@@ -131,7 +131,7 @@ export default class UtilitiesUtmLinkBuilder extends Component<UtilitiesUtmLinkB
       if (isBlank(this[utmField]))
         errors[utmField] = {
           type: 'error',
-          value: this.intl.t('utms.errors.blank_field')
+          value: this.intl.t('upf_utils.utms.errors.blank_field')
         };
 
       return errors;

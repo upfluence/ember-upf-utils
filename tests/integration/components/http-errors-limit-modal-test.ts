@@ -26,9 +26,13 @@ module('Integration | Component | http-errors-limit-modal', function (hooks) {
 
     assert.dom('.oss-modal-dialog').exists();
     assert.dom('.oss-modal-dialog button').exists({ count: 2 });
-    assert.dom('.oss-modal-dialog button:nth-of-type(1)').hasText(this.intl.t('errors.402.limit_exceeded.go_back'));
+    assert
+      .dom('.oss-modal-dialog button:nth-of-type(1)')
+      .hasText(this.intl.t('upf_utils.errors.402.limit_exceeded.go_back'));
     assert.dom('.oss-modal-dialog button:nth-of-type(1)').hasClass('upf-btn--default');
-    assert.dom('.oss-modal-dialog button:nth-of-type(2)').hasText(this.intl.t('errors.402.limit_exceeded.cta'));
+    assert
+      .dom('.oss-modal-dialog button:nth-of-type(2)')
+      .hasText(this.intl.t('upf_utils.errors.402.limit_exceeded.cta'));
     assert.dom('.oss-modal-dialog button:nth-of-type(2)').hasClass('upf-btn--primary');
   });
 
@@ -45,6 +49,8 @@ module('Integration | Component | http-errors-limit-modal', function (hooks) {
 
     assert.ok(this.csChat.openTicket.notCalled);
     await click('.oss-modal-dialog button:nth-of-type(2)');
-    assert.ok(this.csChat.openTicket.calledOnceWithExactly(this.intl.t('errors.402.limit_exceeded.email_data.body')));
+    assert.ok(
+      this.csChat.openTicket.calledOnceWithExactly(this.intl.t('upf_utils.errors.402.limit_exceeded.email_data.body'))
+    );
   });
 });

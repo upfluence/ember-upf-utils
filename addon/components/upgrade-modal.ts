@@ -35,7 +35,7 @@ export default class UpgradeModal extends Component<UpgradeModalArgs> {
 
     if (['monitor', 'bulk_emailing'].includes(this.args.to ?? '')) intlKey = this.args.to!;
 
-    return this.intl.t(`upgrade_modal.details.${intlKey}`, { htmlSafe: true });
+    return this.intl.t(`upf_utils.upgrade_modal.details.${intlKey}`, { htmlSafe: true });
   }
 
   get canSelfUpgrade(): boolean {
@@ -45,7 +45,7 @@ export default class UpgradeModal extends Component<UpgradeModalArgs> {
   get cta(): string {
     const intlKey = this.canSelfUpgrade ? 'upgrade' : 'contact';
 
-    return this.intl.t(`upgrade_modal.cta.${intlKey}`);
+    return this.intl.t(`upf_utils.upgrade_modal.cta.${intlKey}`);
   }
 
   @action

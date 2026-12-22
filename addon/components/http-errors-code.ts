@@ -31,13 +31,13 @@ export default class extends Component<HTTPErrorsCodeArgs> {
       return [
         {
           icon: 'fa-unlink',
-          label: this.intl.t('errors.404.hints.url_accuracy_check')
+          label: this.intl.t('upf_utils.errors.404.hints.url_accuracy_check')
         },
         ...(this.args.hintContext !== 'creator'
           ? [
               {
                 icon: 'fa-key',
-                label: this.intl.t('errors.404.hints.authorization_check')
+                label: this.intl.t('upf_utils.errors.404.hints.authorization_check')
               }
             ]
           : [])
@@ -46,11 +46,11 @@ export default class extends Component<HTTPErrorsCodeArgs> {
     return [
       {
         icon: 'fa-bug',
-        label: this.intl.t('errors.500.hints.technical_issue')
+        label: this.intl.t('upf_utils.errors.500.hints.technical_issue')
       },
       {
         icon: 'fa-life-ring',
-        label: this.intl.t('errors.500.hints.contact_support')
+        label: this.intl.t('upf_utils.errors.500.hints.contact_support')
       }
     ];
   }
@@ -58,7 +58,7 @@ export default class extends Component<HTTPErrorsCodeArgs> {
   @action
   openSupportChannel(event: PointerEvent): void {
     event.stopPropagation();
-    this.csChat?.openTicket(this.intl.t(`errors.${this.args.httpError}.support_message`));
+    this.csChat?.openTicket(this.intl.t(`upf_utils.errors.${this.args.httpError}.support_message`));
   }
 
   @action

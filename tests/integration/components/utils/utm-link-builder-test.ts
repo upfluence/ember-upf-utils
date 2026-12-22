@@ -106,7 +106,7 @@ module('Integration | Component | utils/utm-link-builder', function (hooks) {
       assert.dom(`[data-control-name="${field}_input"] + .font-color-error-500`).exists();
       assert
         .dom(`[data-control-name="${field}_input"] + .font-color-error-500`)
-        .hasText(this.intl.t('utms.errors.blank_field'));
+        .hasText(this.intl.t('upf_utils.utms.errors.blank_field'));
     });
   });
 
@@ -120,7 +120,7 @@ module('Integration | Component | utils/utm-link-builder', function (hooks) {
       assert.dom(`[data-control-name="${field}_input"] + .font-color-error-500`).exists();
       assert
         .dom(`[data-control-name="${field}_input"] + .font-color-error-500`)
-        .hasText(this.intl.t('utms.errors.blank_field'));
+        .hasText(this.intl.t('upf_utils.utms.errors.blank_field'));
     });
   });
 
@@ -165,7 +165,7 @@ module('Integration | Component | utils/utm-link-builder', function (hooks) {
     await blur('[data-control-name="utm_source_input"] input');
 
     ['utm_source', 'utm_medium', 'utm_campaign'].forEach((field) => {
-      assert.dom(`[data-control-name="${field}_input"]`).includesText(this.intl.t('utms.errors.blank_field'));
+      assert.dom(`[data-control-name="${field}_input"]`).includesText(this.intl.t('upf_utils.utms.errors.blank_field'));
     });
   });
 

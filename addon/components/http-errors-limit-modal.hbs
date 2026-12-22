@@ -1,14 +1,14 @@
-<OSS::ModalDialog @title={{t "errors.402.limit_exceeded.modal_title"}} @close={{this.goBack}}>
+<OSS::ModalDialog @title={{t "upf_utils.errors.402.limit_exceeded.modal_title"}} @close={{this.goBack}}>
   <:content>
-    {{t "errors.402.limit_exceeded.description" limit=@limit used=@used htmlSafe=true}}
+    {{t "upf_utils.errors.402.limit_exceeded.description" limit=@limit used=@used htmlSafe=true}}
   </:content>
 
   <:footer>
     <div class="fx-row fx-1 fx-malign-end fx-gap-px-10">
-      <OSS::Button @label={{t "errors.402.limit_exceeded.go_back"}} {{on "click" this.goBack}} />
+      <OSS::Button @label={{t "upf_utils.errors.402.limit_exceeded.go_back"}} {{on "click" this.goBack}} />
       <OSS::Button
         @skin="primary"
-        @label={{t "errors.402.limit_exceeded.cta"}}
+        @label={{t "upf_utils.errors.402.limit_exceeded.cta"}}
         {{on "click" this.openSupportChannel}}
       />
     </div>

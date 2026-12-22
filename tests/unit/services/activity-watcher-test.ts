@@ -154,7 +154,7 @@ module('Unit | Service | activity-watcher', function (hooks) {
           assert.strictEqual(
             this.toastErrorStub.firstCall.args[0].toString(),
             this.intl
-              .t(`notifications.${testCase.notification.notification_type}.description`, {
+              .t(`upf_utils.notifications.${testCase.notification.notification_type}.description`, {
                 ...testCase.notification.data,
                 htmlSafe: true
               })
@@ -167,7 +167,7 @@ module('Unit | Service | activity-watcher', function (hooks) {
           assert.strictEqual(
             this.toastInfoStub.firstCall.args[0].toString(),
             this.intl
-              .t(`notifications.${testCase.notification.notification_type}.description`, {
+              .t(`upf_utils.notifications.${testCase.notification.notification_type}.description`, {
                 ...testCase.notification.data,
                 htmlSafe: true
               })

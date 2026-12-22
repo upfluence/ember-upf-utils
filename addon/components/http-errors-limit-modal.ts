@@ -30,7 +30,7 @@ export default class extends Component<HTTPErrorsLimitModalArgs> {
   openSupportChannel(): void {
     if (!this.csChat) return;
 
-    this.csChat.openTicket(this.intl.t('errors.402.limit_exceeded.email_data.body'));
+    this.csChat.openTicket(this.intl.t('upf_utils.errors.402.limit_exceeded.email_data.body'));
     this.goBack();
   }
 

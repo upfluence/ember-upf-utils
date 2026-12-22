@@ -59,72 +59,72 @@ type NotificationRendererMap = {
 const renderersByNotificationType: NotificationRendererMap = {
   email_received: (data: any, intl: IntlService) =>
     renderNotificationMessageWithAvatar(
-      intl.t('notifications.email_received.description', {
+      intl.t('upf_utils.notifications.email_received.description', {
         influencer_name: data.influencer_name,
         entity_url: data.entity_url,
         htmlSafe: true
       }),
-      intl.t('notifications.email_received.title'),
+      intl.t('upf_utils.notifications.email_received.title'),
       data.influencer_avatar
     ),
   direct_message_received: (data: any, intl: IntlService) =>
     renderNotificationMessageWithAvatar(
-      intl.t('notifications.direct_message_received.description', {
+      intl.t('upf_utils.notifications.direct_message_received.description', {
         influencer_name: data.influencer_name,
         entity_url: data.entity_url,
         htmlSafe: true
       }),
-      intl.t('notifications.direct_message_received.title'),
+      intl.t('upf_utils.notifications.direct_message_received.title'),
       data.influencer_avatar
     ),
   publishr_application_received: (data: any, intl: IntlService) =>
     renderNotificationMessageWithAvatar(
-      intl.t('notifications.publishr_application_received.description', {
+      intl.t('upf_utils.notifications.publishr_application_received.description', {
         influencer_name: data.influencer_name,
         campaign_name: data.campaign_name,
         url: data.url,
         htmlSafe: true
       }),
-      intl.t('notifications.publishr_application_received.title'),
+      intl.t('upf_utils.notifications.publishr_application_received.title'),
       data.influencer_avatar
     ),
   publishr_draft_created: (data: any, intl: IntlService) =>
     renderNotificationMessageWithAvatar(
-      intl.t('notifications.publishr_draft_created.description', {
+      intl.t('upf_utils.notifications.publishr_draft_created.description', {
         influencer_name: data.influencer_name,
         campaign_name: data.campaign_name,
         url: data.url,
         htmlSafe: true
       }),
-      intl.t('notifications.publishr_draft_created.title'),
+      intl.t('upf_utils.notifications.publishr_draft_created.title'),
       data.influencer_avatar
     ),
   list_recommendation: (data: any, intl: IntlService) =>
     renderNotificationMessage(
-      intl.t('notifications.list_recommendation.description', {
+      intl.t('upf_utils.notifications.list_recommendation.description', {
         count: data.count,
         list_name: data.list_name,
         url: data.url,
         htmlSafe: true
       }),
-      intl.t('notifications.list_recommendation.title')
+      intl.t('upf_utils.notifications.list_recommendation.title')
     ),
   thread_failure_summary: (data: any, intl: IntlService) =>
     renderNotificationErrorMessage(
-      intl.t('notifications.thread_failure_summary.description', {
+      intl.t('upf_utils.notifications.thread_failure_summary.description', {
         mailing_url: data.mailing_url,
         htmlSafe: true
       }),
-      intl.t('notifications.thread_failure_summary.title')
+      intl.t('upf_utils.notifications.thread_failure_summary.title')
     ),
   credential_disconnected: (data: any, intl: IntlService) =>
     renderNotificationErrorMessage(
-      intl.t('notifications.credential_disconnected.description', {
+      intl.t('upf_utils.notifications.credential_disconnected.description', {
         integration_name: data.integration_name,
         integration_url: data.integration_url,
         htmlSafe: true
       }),
-      intl.t('notifications.credential_disconnected.title')
+      intl.t('upf_utils.notifications.credential_disconnected.title')
     )
 };
 
