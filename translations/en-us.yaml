@@ -49,7 +49,6 @@ upf_utils:
       PinterestUsername: Pinterest username
     error:
       invalid_merge_field: You must use one of the existing variables
-new: new
 logo_maker:
   color_selector:
     label: Color
