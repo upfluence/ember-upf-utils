@@ -171,11 +171,21 @@ export default class extends Component<UtilitiesAddressFormArgs> {
     set(this.args.address, 'city', address.city);
     set(this.args.address, 'state', address.state);
     set(this.args.address, 'zipcode', address.zipcode);
-    ['address1.submit', 'address1.format.blur', 'city.submit', 'zipcode.submit', 'zipcode.format.blur'].forEach((key) =>
-      this.formInstance?.clearErrors(key)
-    );
+    this.refreshErrors([
+      'address1.submit',
+      'address1.format.blur',
+      'city.submit',
+      'zipcode.submit',
+      'zipcode.format.blur'
+    ]);
 
     this.onFieldUpdate();
+  }
+
+  private refreshErrors(keys: string[]): void {
+    const errors = this.formInstance?.getErrors() ?? {};
+
+    keys.filter((key) => errors[key]).forEach((key) => this.formInstance?.validateField(key));
   }
 
   private checkAddressValidity(): boolean {

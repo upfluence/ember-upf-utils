@@ -661,6 +661,32 @@ module('Integration | Component | utils/address-form', function (hooks) {
     ]);
   });
 
+  test('selecting an incomplete autocompleted address keeps the errors of the fields left empty', async function (this: TestContext, assert) {
+    this.address = EmberObject.create({ countryCode: '', phone: '' } as object);
+    await render(
+      hbs`<Utils::AddressForm @address={{this.address}} @onFormSetup={{this.onFormSetup}} @onChange={{this.onChange}}
+                              @usePhoneNumberInput={{true}} @useGoogleAutocomplete={{true}} />`
+    );
+
+    this.formInstance.validateForm();
+    const autocompleteHandler = this.owner.lookup(
+      'service:autocomplete-handler'
+    ) as unknown as AutocompleteHandlerServiceMock;
+    autocompleteHandler
+      .getLoader()
+      .getMockAutocompleteInstance()!
+      .simulatePlaceSelection(createMockPlaceResult(createSampleAddressComponents({ city: '', zipcode: '' })));
+    await settled();
+
+    assert.deepEqual(Object.keys(this.formInstance.getErrors()).sort(), [
+      'city.submit',
+      'firstName.submit',
+      'lastName.submit',
+      'phone.submit',
+      'zipcode.submit'
+    ]);
+  });
+
   test('pasting a phone number clears the required error', async function (this: TestContext, assert) {
     this.address.phone = '';
     await render(
