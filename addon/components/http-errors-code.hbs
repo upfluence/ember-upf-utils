@@ -2,10 +2,10 @@
   <div class="fx-row fx-xalign-center width-pc-70 fx-gap-px-100">
     <div class="fx-col fx-gap-px-24 fx-1">
       <span class="font-size-h1 font-weight-semibold" data-control-name="http-error-code-title">
-        {{t (concat "errors." @httpError ".title")}}
+        {{t (concat "upf_utils.errors." @httpError ".title")}}
       </span>
       <span class="font-size-lg" data-control-name="http-error-code-subtitle">
-        {{t (concat "errors." @httpError ".subtitle")}}
+        {{t (concat "upf_utils.errors." @httpError ".subtitle")}}
       </span>
       <div class="fx-col fx-gap-px-3 hints-container" data-control-name="http-error-code-hints">
         {{#each this.errorHints as |hint|}}
@@ -19,14 +19,14 @@
         <OSS::Button
           @skin="primary"
           @icon={{if (eq @httpError "500") "fa-redo" "fa-arrow-left"}}
-          @label={{t (concat "errors." @httpError ".cta")}}
+          @label={{t (concat "upf_utils.errors." @httpError ".cta")}}
           {{on "click" this.goBack}}
           data-control-name="http-error-code-primary-cta"
         />
         {{#if this.csChat}}
           <OSS::Button
             @icon="fa-comment"
-            @label={{t (concat "errors." @httpError ".contact_support")}}
+            @label={{t (concat "upf_utils.errors." @httpError ".contact_support")}}
             {{on "click" this.openSupportChannel}}
             data-control-name="http-error-code-intercom-cta"
           />
@@ -37,7 +37,7 @@
     <img
       src="/@upfluence/ember-upf-utils/assets/images/ufo-abduction.svg"
       width="400"
-      alt={{t "errors.default.img_alt"}}
+      alt={{t "upf_utils.errors.default.img_alt"}}
     />
   </div>
 </div>

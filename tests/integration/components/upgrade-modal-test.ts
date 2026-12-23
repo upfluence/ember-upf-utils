@@ -44,16 +44,18 @@ module('Integration | Component | upgrade-modal', function (hooks) {
     await render(hbs`<UpgradeModal @hidden={{this.hidden}} @closeAction={{this.closeStub}} />`);
 
     assert.dom('.oss-modal-dialog').exists();
-    assert.dom('.oss-modal-dialog header').hasText(this.intl.t('upgrade_modal.title'));
+    assert.dom('.oss-modal-dialog header').hasText(this.intl.t('upf_utils.upgrade_modal.title'));
 
-    assert.dom('.oss-modal-dialog .upf-banner .font-color-gray-900').hasText(this.intl.t('upgrade_modal.description'));
+    assert
+      .dom('.oss-modal-dialog .upf-banner .font-color-gray-900')
+      .hasText(this.intl.t('upf_utils.upgrade_modal.description'));
     assert
       .dom('.oss-modal-dialog .upf-banner .font-color-gray-500')
-      .hasText(this.intl.t('upgrade_modal.details.default'));
+      .hasText(this.intl.t('upf_utils.upgrade_modal.details.default'));
 
     assert.dom('.oss-modal-dialog button').exists({ count: 2 });
-    assert.dom('.oss-modal-dialog button:nth-of-type(1)').hasText(this.intl.t('upgrade_modal.cta.cancel'));
-    assert.dom('.oss-modal-dialog button:nth-of-type(2)').hasText(this.intl.t('upgrade_modal.cta.contact'));
+    assert.dom('.oss-modal-dialog button:nth-of-type(1)').hasText(this.intl.t('upf_utils.upgrade_modal.cta.cancel'));
+    assert.dom('.oss-modal-dialog button:nth-of-type(2)').hasText(this.intl.t('upf_utils.upgrade_modal.cta.contact'));
   });
 
   module('When "to" arg is set', () => {
@@ -67,7 +69,7 @@ module('Integration | Component | upgrade-modal', function (hooks) {
           await render(hbs`<UpgradeModal @hidden={{this.hidden}} @to={{this.to}} @closeAction={{this.closeStub}} />`);
 
           const temporary = document.createElement('DIV');
-          temporary.innerHTML = this.intl.t(`upgrade_modal.details.${key}`, {
+          temporary.innerHTML = this.intl.t(`upf_utils.upgrade_modal.details.${key}`, {
             htmlSafe: true
           });
           assert
@@ -94,7 +96,7 @@ module('Integration | Component | upgrade-modal', function (hooks) {
 
     test('Primary action, wording is upgrade', async function (assert) {
       await render(hbs`<UpgradeModal @hidden={{this.hidden}} @closeAction={{this.closeStub}} />`);
-      assert.dom('.oss-modal-dialog button:nth-of-type(2)').hasText(this.intl.t('upgrade_modal.cta.upgrade'));
+      assert.dom('.oss-modal-dialog button:nth-of-type(2)').hasText(this.intl.t('upf_utils.upgrade_modal.cta.upgrade'));
     });
 
     test('When clicking on "contact", it redirects to billing', async function (assert) {

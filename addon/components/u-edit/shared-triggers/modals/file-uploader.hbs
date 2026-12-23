@@ -1,5 +1,5 @@
 <OSS::ModalDialog
-  @title={{t (concat "uedit_editor.toolbar." this.titleKey ".title")}}
+  @title={{t (concat "upf_utils.uedit_editor.toolbar." this.titleKey ".title")}}
   @close={{@closeAction}}
   class="uedit-file-uploader"
 >
@@ -7,16 +7,16 @@
     {{#if (eq this.titleKey "pdf")}}
       <div class="form-group">
         <OSS::Alert
-          @title={{t "uedit_editor.toolbar.pdf.alert.title"}}
-          @subtitle={{t "uedit_editor.toolbar.pdf.alert.subtitle"}}
+          @title={{t "upf_utils.uedit_editor.toolbar.pdf.alert.title"}}
+          @subtitle={{t "upf_utils.uedit_editor.toolbar.pdf.alert.subtitle"}}
         />
       </div>
     {{/if}}
     <div class="form-group fx-col fx-gap-px-6">
-      <label>{{t (concat "uedit_editor.toolbar.by_url")}}</label>
+      <label>{{t (concat "upf_utils.uedit_editor.toolbar.by_url")}}</label>
       <Input
         @value={{this.directURL}}
-        placeholder={{t (concat "uedit_editor.toolbar." this.titleKey ".placeholder")}}
+        placeholder={{t (concat "upf_utils.uedit_editor.toolbar." this.titleKey ".placeholder")}}
         class="form-control upf-input"
       />
     </div>
@@ -24,7 +24,7 @@
     <OSS::UploadArea
       @size="lg"
       @uploader={{this.uploader}}
-      @subtitle={{t (concat "uedit_editor.toolbar." this.titleKey ".subtitle")}}
+      @subtitle={{t (concat "upf_utils.uedit_editor.toolbar." this.titleKey ".subtitle")}}
       @rules={{this.fileUploadRules}}
       @onUploadSuccess={{this.onSuccessfulFileUpload}}
       @onFileDeletion={{this.onFileDeletion}}
@@ -35,10 +35,10 @@
 
   <:footer>
     <div class="fx-row fx-1 fx-malign-end fx-gap-px-10">
-      <OSS::Button @label={{t (concat "uedit_editor.toolbar.cancel")}} {{on "click" @closeAction}} />
+      <OSS::Button @label={{t (concat "upf_utils.uedit_editor.toolbar.cancel")}} {{on "click" @closeAction}} />
       <OSS::Button
         @skin="primary"
-        @label={{t (concat "uedit_editor.toolbar." this.titleKey ".title")}}
+        @label={{t (concat "upf_utils.uedit_editor.toolbar." this.titleKey ".title")}}
         disabled={{and (not this.fileURL) (not this.directURL)}}
         {{on "click" this.addFile}}
       />

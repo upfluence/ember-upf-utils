@@ -1,12 +1,16 @@
 {{#unless @hidden}}
-  <OSS::ModalDialog @title={{t "upgrade_modal.title"}} @close={{@closeAction}}>
+  <OSS::ModalDialog @title={{t "upf_utils.upgrade_modal.title"}} @close={{@closeAction}}>
     <:content>
-      <OSS::Banner @icon="far fa-lock" @title={{t "upgrade_modal.description"}} @subtitle={{this.description}} />
+      <OSS::Banner
+        @icon="far fa-lock"
+        @title={{t "upf_utils.upgrade_modal.description"}}
+        @subtitle={{this.description}}
+      />
     </:content>
 
     <:footer>
       <div class="fx-row fx-1 fx-malign-end fx-gap-px-10">
-        <OSS::Button @label={{t "upgrade_modal.cta.cancel"}} {{on "click" @closeAction}} />
+        <OSS::Button @label={{t "upf_utils.upgrade_modal.cta.cancel"}} {{on "click" @closeAction}} />
         <OSS::Button @skin="primary" @label={{this.cta}} {{on "click" this.clickedCTA}} />
       </div>
     </:footer>
