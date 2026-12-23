@@ -1,5 +1,5 @@
 import EmberObject from '@ember/object';
-import { click, fillIn, findAll, render, triggerEvent, typeIn } from '@ember/test-helpers';
+import { click, fillIn, findAll, render, settled, triggerEvent, typeIn, type TestContext } from '@ember/test-helpers';
 
 import type { FormInstance } from '@upfluence/oss-components/services/form-manager';
 import { hbs } from 'ember-cli-htmlbars';
@@ -8,7 +8,11 @@ import { setupRenderingTest } from 'ember-qunit';
 import { module, test } from 'qunit';
 import sinon from 'sinon';
 
-import { AutocompleteHandlerServiceMock } from '@upfluence/ember-upf-utils/test-support/services/autocomplete-handler';
+import {
+  AutocompleteHandlerServiceMock,
+  createMockPlaceResult,
+  createSampleAddressComponents
+} from '@upfluence/ember-upf-utils/test-support/services/autocomplete-handler';
 
 module('Integration | Component | utils/address-form', function (hooks) {
   setupRenderingTest(hooks);
@@ -133,7 +137,7 @@ module('Integration | Component | utils/address-form', function (hooks) {
     assert.dom('[data-control-name="address-form-first-name"] input').hasAttribute('placeholder', 'e.g., John');
     assert.ok(labels.includes('Last name'));
     assert.dom('[data-control-name="address-form-last-name"] input').hasAttribute('placeholder', 'e.g., Doe');
-    assert.dom('[data-control-name="address-form-phone"] input').hasAttribute('placeholder', '(415) 000 0000');
+    assert.dom('[data-control-name="address-form-phone"] input').hasAttribute('placeholder', 'e.g., 555 123 4567');
     assert.ok(labels.includes('Address line 1'));
     assert
       .dom('[data-control-name="address-form-address1"] input')
@@ -426,6 +430,42 @@ module('Integration | Component | utils/address-form', function (hooks) {
       assert.ok(this.onChange.calledWith(this.address, false));
       assert.strictEqual(this.formInstance.getErrors()['phone.format.blur']?.kind, 'invalid');
     });
+
+    module('When the phone number input is used', function (hooks) {
+      hooks.beforeEach(function () {
+        this.address.phone = '';
+      });
+
+      test('it rejects a phone number that is too short on blur and submission', async function (this: TestContext, assert) {
+        await render(
+          hbs`<Utils::AddressForm @address={{this.address}} @onFormSetup={{this.onFormSetup}} @onChange={{this.onChange}}
+                                  @usePhoneNumberInput={{true}} @useGoogleAutocomplete={{false}} />`
+        );
+
+        await typeIn('[data-control-name="address-form-phone"] input', '41555', { delay: 0 });
+        await triggerEvent('[data-control-name="address-form-phone"] input', 'blur');
+
+        assert
+          .dom('[data-control-name="address-form-phone"] .font-color-error-500')
+          .hasText(this.owner.lookup('service:intl').t('oss-components.forms.errors.invalid_format'));
+        assert.true(this.onChange.lastCall.calledWithExactly(this.address, false));
+        assert.false(this.formInstance.validateForm());
+      });
+
+      test('it accepts a complete phone number', async function (this: TestContext, assert) {
+        await render(
+          hbs`<Utils::AddressForm @address={{this.address}} @onFormSetup={{this.onFormSetup}} @onChange={{this.onChange}}
+                                  @usePhoneNumberInput={{true}} @useGoogleAutocomplete={{false}} />`
+        );
+
+        await typeIn('[data-control-name="address-form-phone"] input', '4155550134', { delay: 0 });
+        await triggerEvent('[data-control-name="address-form-phone"] input', 'blur');
+
+        assert.dom('[data-control-name="address-form-phone"] .font-color-error-500').doesNotExist();
+        assert.true(this.onChange.lastCall.calledWithExactly(this.address, true));
+        assert.true(this.formInstance.validateForm());
+      });
+    });
   });
 
   module('If selected country has provinces/states linked', () => {
@@ -595,6 +635,71 @@ module('Integration | Component | utils/address-form', function (hooks) {
     );
 
     assert.dom('.autocomplete-input-container[data-control-name="address-form-address1"]').exists();
+  });
+
+  test('selecting an autocompleted address only clears the errors of the fields it fills', async function (this: TestContext, assert) {
+    this.address = EmberObject.create({ countryCode: '', phone: '' } as object);
+    await render(
+      hbs`<Utils::AddressForm @address={{this.address}} @onFormSetup={{this.onFormSetup}} @onChange={{this.onChange}}
+                              @usePhoneNumberInput={{true}} @useGoogleAutocomplete={{true}} />`
+    );
+
+    this.formInstance.validateForm();
+    const autocompleteHandler = this.owner.lookup(
+      'service:autocomplete-handler'
+    ) as unknown as AutocompleteHandlerServiceMock;
+    autocompleteHandler
+      .getLoader()
+      .getMockAutocompleteInstance()!
+      .simulatePlaceSelection(createMockPlaceResult(createSampleAddressComponents({})));
+    await settled();
+
+    assert.deepEqual(Object.keys(this.formInstance.getErrors()).sort(), [
+      'firstName.submit',
+      'lastName.submit',
+      'phone.submit'
+    ]);
+  });
+
+  test('selecting an incomplete autocompleted address keeps the errors of the fields left empty', async function (this: TestContext, assert) {
+    this.address = EmberObject.create({ countryCode: '', phone: '' } as object);
+    await render(
+      hbs`<Utils::AddressForm @address={{this.address}} @onFormSetup={{this.onFormSetup}} @onChange={{this.onChange}}
+                              @usePhoneNumberInput={{true}} @useGoogleAutocomplete={{true}} />`
+    );
+
+    this.formInstance.validateForm();
+    const autocompleteHandler = this.owner.lookup(
+      'service:autocomplete-handler'
+    ) as unknown as AutocompleteHandlerServiceMock;
+    autocompleteHandler
+      .getLoader()
+      .getMockAutocompleteInstance()!
+      .simulatePlaceSelection(createMockPlaceResult(createSampleAddressComponents({ city: '', zipcode: '' })));
+    await settled();
+
+    assert.deepEqual(Object.keys(this.formInstance.getErrors()).sort(), [
+      'city.submit',
+      'firstName.submit',
+      'lastName.submit',
+      'phone.submit',
+      'zipcode.submit'
+    ]);
+  });
+
+  test('pasting a phone number clears the required error', async function (this: TestContext, assert) {
+    this.address.phone = '';
+    await render(
+      hbs`<Utils::AddressForm @address={{this.address}} @onFormSetup={{this.onFormSetup}} @onChange={{this.onChange}}
+                              @usePhoneNumberInput={{true}} @useGoogleAutocomplete={{false}} />`
+    );
+
+    this.formInstance.validateForm();
+    await triggerEvent('[data-control-name="address-form-phone"] input', 'paste', {
+      clipboardData: { getData: () => '4155550134' }
+    });
+
+    assert.deepEqual(this.formInstance.getErrors(), {});
   });
 
   module('When @hideNameAttrs is true', () => {

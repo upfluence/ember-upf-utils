@@ -13,6 +13,7 @@ upf_utils:
       first_name: 'e.g., John'
       last_name: 'e.g., Doe'
       phone: 'e.g., +1 555 123 4567'
+      phone_without_prefix: 'e.g., 555 123 4567'
       line1: 'e.g., 123 Market Street'
       line2: 'e.g., Apt 4B, Building C'
       country: Select country
