@@ -38,7 +38,7 @@
     "@ember/string": "^3.1.1",
     "@embroider/macros": "^1.20.6",
     "@googlemaps/js-api-loader": "^1.16.2",
-    "@upfluence/ember-brand-manager": "^2.0.0",
+    "@upfluence/ember-brand-manager": "^3.0.0",
     "calculate-cache-key-for-tree": "^2.0.0",
     "ember-auto-import": "^2.13.1",
     "ember-cli-babel": "^8.2.0",
@@ -65,6 +65,7 @@
     "@types/qunit": "^2.19.14",
     "@types/rsvp": "^4.0.4",
     "@types/sinon": "^22.0.2",
+    "@upfluence/ember-brand-bundler": "^1.0.0",
     "@upfluence/hyperevents": "2.0.0",
     "@upfluence/oss-components": "5.1.4",
     "@upfluence/w-conf": "^0.5.1",
@@ -105,5 +106,8 @@
   },
   "ember-addon": {
     "configPath": "tests/dummy/config"
+  },
+  "@upfluence/ember-brand-manager/metadata": {
+    "assets": "./brand-assets"
   }
 }
