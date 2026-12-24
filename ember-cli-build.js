@@ -2,6 +2,7 @@
 'use strict';
 
 const EmberAddon = require('ember-cli/lib/broccoli/ember-addon');
+const { withBrandAssets } = require('@upfluence/ember-brand-bundler/ember-cli');
 const { injectAssetMap } = require('@upfluence/oss-components/build/classic-asset-map.cjs');
 const { ossLessPaths } = require('@upfluence/oss-components/build/less-paths.cjs');
 
@@ -26,7 +27,7 @@ module.exports = function (defaults) {
   */
 
   const { maybeEmbroider } = require('@embroider/test-setup');
-  const tree = maybeEmbroider(app, {
+  const tree = maybeEmbroider(withBrandAssets(app), {
     skipBabel: [
       {
         package: 'qunit'
