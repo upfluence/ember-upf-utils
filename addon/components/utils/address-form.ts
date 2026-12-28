@@ -136,7 +136,7 @@ export default class extends Component<UtilitiesAddressFormArgs> {
   validatePhoneFormat(): Feedback | undefined {
     if (!this.args.usePhoneNumberInput) return this.validateField('phone', (value) => this.isPhoneFormatValid(value));
 
-    if (isEmpty(this.phoneNumber) || this.validPhoneNumber) return;
+    if (isEmpty(this.phoneNumber) || this.isPhoneNumberInputValid()) return;
 
     return this.invalidFormatFeedback();
   }
@@ -152,6 +152,7 @@ export default class extends Component<UtilitiesAddressFormArgs> {
     this.phoneNumberPrefix = prefix;
     this.phoneNumber = number;
     set(this.args.address, 'phone', prefix + number);
+    if (!isEmpty(number)) this.formInstance?.clearErrors('phone.submit');
     this.args.onChange?.(this.args.address, this.checkAddressValidity());
   }
 
@@ -170,8 +171,21 @@ export default class extends Component<UtilitiesAddressFormArgs> {
     set(this.args.address, 'city', address.city);
     set(this.args.address, 'state', address.state);
     set(this.args.address, 'zipcode', address.zipcode);
+    this.refreshErrors([
+      'address1.submit',
+      'address1.format.blur',
+      'city.submit',
+      'zipcode.submit',
+      'zipcode.format.blur'
+    ]);
 
     this.onFieldUpdate();
+  }
+
+  private refreshErrors(keys: string[]): void {
+    const errors = this.formInstance?.getErrors() ?? {};
+
+    keys.filter((key) => errors[key]).forEach((key) => this.formInstance?.validateField(key));
   }
 
   private checkAddressValidity(): boolean {
@@ -182,7 +196,7 @@ export default class extends Component<UtilitiesAddressFormArgs> {
       const invalidPhone =
         addressAttribute === 'phone' &&
         (this.args.usePhoneNumberInput
-          ? !isEmpty(this.phoneNumber) && !this.validPhoneNumber
+          ? !isEmpty(this.phoneNumber) && !this.isPhoneNumberInputValid()
           : !this.isPhoneFormatValid(fieldValue));
       const shortAddress = addressAttribute === `${this.addressKey}1` && fieldValue.length < 3;
       const invalidCountryCode = addressAttribute === 'countryCode' && fieldValue.length > 2;
@@ -208,6 +222,10 @@ export default class extends Component<UtilitiesAddressFormArgs> {
       kind: 'invalid',
       message: { type: 'error', value: this.intl.t('oss-components.forms.errors.invalid_format') }
     };
+  }
+
+  private isPhoneNumberInputValid(): boolean {
+    return this.validPhoneNumber && this.isPhoneFormatValid(this.phoneNumberPrefix + this.phoneNumber);
   }
 
   private isPhoneFormatValid(value: string): boolean {
