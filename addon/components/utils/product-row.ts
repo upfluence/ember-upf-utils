@@ -18,11 +18,8 @@ const BUTTON_ICON: { [index: string]: string } = {
   onRemove: 'far fa-trash'
 };
 
-const BUTTON_LABEL: { [index: string]: string } = {
-  onView: '',
-  onEdit: '',
-  onSelect: '',
-  onRemove: ''
+const BUTTON_LABEL_KEY: { [index: string]: string | undefined } = {
+  onSelect: 'upf_utils.product_row.button.select_label'
 };
 
 const BUTTON_SQUARE: { [index: string]: boolean } = {
@@ -54,7 +51,6 @@ export default class extends Component<UtilitiesProductRowArgs> {
   constructor(owner: any, args: UtilitiesProductRowArgs) {
     super(owner, args);
     assert('[Utils::ProducRow] The @product need to be provided', args.product);
-    BUTTON_LABEL.onSelect = this.intl.t('upf_utils.product_row.button.select_label');
   }
 
   get productImageUrl(): string {
@@ -84,7 +80,7 @@ export default class extends Component<UtilitiesProductRowArgs> {
       if (typeof this.args[methodArgument as keyof UtilitiesProductRowArgs] === 'function')
         displayedButtons.push(
           this.createButtonArg(
-            BUTTON_LABEL[methodArgument],
+            this.buttonLabel(methodArgument),
             BUTTON_ICON[methodArgument],
             BUTTON_SQUARE[methodArgument],
             methodArgument
@@ -93,6 +89,11 @@ export default class extends Component<UtilitiesProductRowArgs> {
     });
 
     return displayedButtons;
+  }
+
+  private buttonLabel(methodArgument: string): string {
+    const key = BUTTON_LABEL_KEY[methodArgument];
+    return key ? this.intl.t(key) : '';
   }
 
   createButtonArg(label: string, icon: string, square: boolean, callback: string): ButtonArgs {
