@@ -2,6 +2,7 @@ import EmberObject from '@ember/object';
 import { click, find, render, waitUntil } from '@ember/test-helpers';
 
 import { hbs } from 'ember-cli-htmlbars';
+import { addTranslations, setLocale } from 'ember-intl/test-support';
 import { setupRenderingTest } from 'ember-qunit';
 import { module, test } from 'qunit';
 import sinon from 'sinon';
@@ -158,6 +159,14 @@ module('Integration | Component | utils/product-row', function (hooks) {
       assert.dom('.product-row').exists();
       assert.dom('.product-row .fx-row .upf-btn').exists();
       assert.dom('.product-row .fx-row .upf-btn').hasText(this.intl.t('upf_utils.product_row.button.select_label'));
+    });
+
+    test('the select button label follows a locale change', async function (assert) {
+      await addTranslations('fr-fr', { 'upf_utils.product_row.button.select_label': 'Choisir' });
+      await render(hbs`<Utils::ProductRow @product={{this.product}} @onSelect={{this.onSelect}} />`);
+      await setLocale('fr-fr');
+
+      assert.dom('.product-row .fx-row .upf-btn').hasText('Choisir');
     });
 
     test('the @onSelect function is triggered when [Select] button has been pressed.', async function (assert) {
